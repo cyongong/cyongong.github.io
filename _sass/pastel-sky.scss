@@ -326,46 +326,48 @@ body .publications ol.bibliography li { margin-bottom: 2.2rem; }
   strong { background: none; color: $ink; }
 }
 
-// ---------- publication branch filter & tags ----------
+// ---------- publication branch filter (segmented sky pill) ----------
 .pub-filter {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 1.6rem;
+  gap: 2px;
+  padding: 4px;
+  margin: 0 0 1.8rem;
+  background: $sky-50;
+  border: 1px solid $sky-200;
+  border-radius: 999px;
   button {
     font-family: $sans;
     font-size: 13px;
     font-weight: 600;
-    color: $ink-2;
-    background: #fff;
-    border: 1px solid $line;
+    letter-spacing: .01em;
+    color: $sky-500;
+    background: transparent;
+    border: 0;
     border-radius: 999px;
-    padding: 4px 14px;
+    padding: 6px 16px;
     cursor: pointer;
-    transition: all .15s ease;
-    &:hover { border-color: $sky-300; color: $sky-700; }
-    &.active { background: $sky-100; border-color: $sky-300; color: $sky-700; }
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    &:hover { color: $sky-700; background: rgba(255, 255, 255, .7); }
+    &.active {
+      color: #fff;
+      background: linear-gradient(135deg, #8ec9ee 0%, #5fa9d8 100%);
+      box-shadow: 0 2px 8px rgba(95, 169, 216, .35);
+    }
   }
 }
-.branch-tag {
-  display: inline-block;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: $sky-700;
-  background: $sky-100;
-  border-radius: 999px;
-  padding: 0 9px;
-  margin-bottom: 3px;
+.research-steps .step p { font-size: 14px; }
+
+@media print, screen and (max-width: 480px) {
+  .pub-filter { border-radius: 16px; }
 }
-.branch-tag.branch-foundation { color: $ink-2; background: #eef2f6; }
 
 @media (prefers-color-scheme: dark) {
   .research-foundation { color: #95a1b1; }
-  .research-foundation span, .branch-tag { color: $night-sky; background: rgba(169, 216, 245, .14); }
+  .research-foundation span { color: $night-sky; background: rgba(169, 216, 245, .14); }
   .research-foundation strong { color: #eef3f8; }
-  .branch-tag.branch-foundation { color: #95a1b1; background: $night-line; }
-  .pub-filter button { color: #95a1b1; background: transparent; border-color: $night-line; }
-  .pub-filter button:hover, .pub-filter button.active { color: $night-sky; border-color: $night-sky; background: rgba(169, 216, 245, .1); }
+  .pub-filter { background: rgba(169, 216, 245, .06); border-color: $night-line; }
+  .pub-filter button { color: #95a1b1; }
+  .pub-filter button:hover { color: $night-sky; background: rgba(169, 216, 245, .1); }
+  .pub-filter button.active { color: $night-bg; background: $night-sky; box-shadow: none; }
 }

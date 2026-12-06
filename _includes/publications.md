@@ -23,7 +23,6 @@
     {% endif %}
   </div>
   <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-      {% if link.branch %}<span class="branch-tag branch-{{ link.branch }}">{{ link.branch }}</span>{% endif %}
       <div class="title"><a href="{{ link.pdf }}">{{ link.title }}</a></div>
       <div class="author">{{ link.authors }}</div>
       <div class="periodical"><em>{{ link.conference }}</em>

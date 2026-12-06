@@ -5,44 +5,45 @@ layout: homepage
 ## About Me
 
 <p style="font-size: 16px;">
-I am a second-year Ph.D. student at KAIST, advised by Professor 
-<a href="https://mm.kaist.ac.kr/joon/">Joon Son Chung</a>. 
-My research focuses on <strong>Omni-LLMs</strong>, particularly with an <strong>audio-centric perspective</strong>, to advance how models perceive, reason, and interact across modalities.
+I am a second-year Ph.D. student at KAIST, advised by Professor
+<a href="https://mm.kaist.ac.kr/joon/">Joon Son Chung</a>, and was a research intern at Meta Reality Labs in 2026.
 </p>
 
 <p style="font-size: 16px;">
-I am also passionate about generative modeling in audio, including text-to-audio generation, as well as speech-related tasks such as speech enhancement, source separation, and lip-to-speech synthesis.
+I work on <strong>Omni-LLMs from an audio-centric perspective</strong>. Today's multimodal models still see far better than they hear. Coming from audio and speech research, I work on closing that gap.
 </p>
 
 ## Research Direction
 
 <div class="research-motto">
   <div class="motto-title">Listen. Streamline. Act.</div>
-  <div class="motto-sub">Building AI that <strong>hears what the camera cannot see</strong>, in real time, and knows what to do about it.</div>
+  <div class="motto-sub">My approach, in three steps.</div>
 </div>
 
 <div class="research-steps">
   <div class="step">
     <div class="step-no">01</div>
     <div class="step-name">Listen</div>
-    <p>Omni-LLMs often lean on vision and overlook audio. I work on <strong>audio-faithful perception</strong>, so that models truly use what they hear.</p>
+    <p>Make Omni-LLMs <strong>truly use what they hear</strong>.</p>
   </div>
   <div class="step">
     <div class="step-no">02</div>
     <div class="step-name">Streamline</div>
-    <p>Acting on a live stream requires being fast. I study <strong>efficient omni-modal inference</strong> that prunes redundant tokens while keeping the context.</p>
+    <p>Make them <strong>fast enough for live streams</strong>.</p>
   </div>
   <div class="step">
     <div class="step-no">03</div>
     <div class="step-name">Act</div>
-    <p>Perception should lead to action. I aim for <strong>proactive, streaming assistants</strong> that decide when to speak up based on what they perceive.</p>
+    <p>Let them <strong>decide when to speak up</strong>.</p>
   </div>
 </div>
 
-<p class="research-foundation"><span>Foundation</span> This builds on my earlier work in <strong>audio-visual speech and audio generation</strong>: speech enhancement, separation, active speaker detection, and speech and audio synthesis.</p>
+<p class="research-foundation"><span>Foundation</span> Built on my earlier work in <strong>audio-visual speech and audio generation</strong>.</p>
 
 ## Work Experience
-- Research Intern at **Meta Reality Lab**, Menlo Park, CA (2026.06 - 2026.10, Expected)
+- Research Intern at **Meta Reality Lab** (2027.06 - 2027.10, Expected)
+  - Supervised by <a href="https://scholar.google.com/citations?user=HJTLcDsAAAAJ&hl=en&oi=ao">Shane Moon</a>
+- Research Intern at **Meta Reality Lab**, Menlo Park, CA (2026.06 - 2026.11)
   - Supervised by <a href="https://scholar.google.com/citations?user=cPtgl3wAAAAJ&hl=en&oi=ao">Zhaojiang Lin</a>
 
 ## Education
