@@ -6,7 +6,7 @@ layout: homepage
 
 <p style="font-size: 16px;">
 I am Chaeyoung Jung, a second-year Ph.D. student at KAIST advised by Professor
-<a href="https://mm.kaist.ac.kr/joon/">Joon Son Chung</a>. I interned at Meta Reality Labs in 2026 and will return in 2027.
+<a href="https://mm.kaist.ac.kr/joon/">Joon Son Chung</a>. I interned at Meta Reality Labs in 2026.
 </p>
 
 ## Research Direction
@@ -20,8 +20,6 @@ In more concrete terms, I am interested in omni-modal LLMs, streaming and proact
 </p>
 
 ## Work Experience
-- Research Intern at **Meta Reality Labs**, Redmond, WA (2027.06 - 2027.10, Expected)
-  - Supervised by <a href="https://scholar.google.com/citations?user=HJTLcDsAAAAJ&hl=en&oi=ao">Shane Moon</a>
 - Research Intern at **Meta Reality Labs**, Menlo Park, CA (2026.06 - 2026.11)
   - Supervised by <a href="https://scholar.google.com/citations?user=cPtgl3wAAAAJ&hl=en&oi=ao">Zhaojiang Lin</a>
 
