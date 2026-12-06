@@ -18,7 +18,8 @@ main:
   - title: "Fork-Merge Decoding: Enhancing Multimodal Understanding in Audio-Visual Large Language Models"
     branch: listen
     authors: <strong>Chaeyoung Jung*</strong>, Youngjoon Jang*, Jongmin Choi, Joon Son Chung
-    conference: EMNLP findings, 2026.
+    conference_short: EMNLP Findings
+    conference: Findings of the Conference on Empirical Methods in Natural Language Processing <strong>(EMNLP Findings)</strong>, 2026.
     pdf: https://arxiv.org/abs/2505.20873
     image: ./assets/img/FMD.png
 

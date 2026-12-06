@@ -417,3 +417,34 @@ body .publications ol.bibliography li { min-height: 170px; }
     .rd-accent, .rd-paper { fill: $night-sky; }
   }
 }
+
+// ---------- more visible venues: deep-blue badge and venue name ----------
+$deep-blue: #1f5fa0;
+
+body .publications ol.bibliography li .abbr abbr.badge,
+body .publications ol.bibliography li .abbr abbr {
+  background-color: $deep-blue;
+  color: #fff !important;
+  border: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  padding: 5px 12px;
+  box-shadow: 0 2px 8px rgba(31, 95, 160, .3);
+}
+body .publications ol.bibliography li .periodical { font-size: 14.5px; }
+body .publications ol.bibliography li .periodical strong {
+  color: $deep-blue;
+  font-weight: 700;
+  font-style: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+  body .publications ol.bibliography li .abbr abbr.badge,
+  body .publications ol.bibliography li .abbr abbr {
+    background-color: $night-sky;
+    color: $night-bg !important;
+    box-shadow: none;
+  }
+  body .publications ol.bibliography li .periodical strong { color: $night-sky; }
+}
