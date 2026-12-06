@@ -14,6 +14,31 @@ My research focuses on <strong>Omni-LLMs</strong>, particularly with an <strong>
 I am also passionate about generative modeling in audio, including text-to-audio generation, as well as speech-related tasks such as speech enhancement, source separation, and lip-to-speech synthesis.
 </p>
 
+## Research Direction
+
+<div class="research-motto">
+  <div class="motto-title">Listen. Reason. Act.</div>
+  <div class="motto-sub">Building AI that <strong>hears what the camera cannot see</strong>, and knows what to do about it.</div>
+</div>
+
+<div class="research-steps">
+  <div class="step">
+    <div class="step-no">01</div>
+    <div class="step-name">Listen</div>
+    <p>Sound is always on and reaches beyond the field of view. I study <strong>audio-centric perception</strong>: speech, sound events, and off-screen cues that vision alone misses.</p>
+  </div>
+  <div class="step">
+    <div class="step-no">02</div>
+    <div class="step-name">Reason</div>
+    <p>Omni-LLMs often lean on vision and overlook audio. I work on making them <strong>ground their reasoning in what they hear</strong>, reliably and efficiently.</p>
+  </div>
+  <div class="step">
+    <div class="step-no">03</div>
+    <div class="step-name">Act</div>
+    <p>Perception should lead to action. I aim for <strong>proactive, streaming assistants</strong> that decide when to speak up based on what they perceive.</p>
+  </div>
+</div>
+
 ## Work Experience
 - Research Intern at **Meta Reality Lab**, Menlo Park, CA (2026.06 - 2026.10, Expected)
   - Supervised by <a href="https://scholar.google.com/citations?user=cPtgl3wAAAAJ&hl=en&oi=ao">Zhaojiang Lin</a>

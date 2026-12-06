@@ -211,3 +211,64 @@ body .publications ol.bibliography li .links a.btn:hover {
     border-color: $night-sky;
   }
 }
+
+// ---------- research direction ----------
+.research-motto {
+  background: linear-gradient(100deg, $sky-100 0%, #fff 100%);
+  border: 1px solid $sky-200;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 0 0 16px;
+}
+.motto-title {
+  font-family: $serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  font-style: italic;
+  color: $sky-700;
+  letter-spacing: -0.01em;
+}
+.motto-sub { color: $ink-2; margin-top: 2px; }
+.motto-sub strong { background: none; }
+
+.research-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 8px;
+}
+.research-steps .step {
+  background: #fff;
+  border: 1px solid $line;
+  border-top: 3px solid $sky-300;
+  border-radius: 12px;
+  padding: 14px 15px 12px;
+}
+.research-steps .step-no {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: $sky-500;
+}
+.research-steps .step-name {
+  font-family: $serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.research-steps .step p { font-size: 13.5px; line-height: 1.6; margin: 0; color: $ink-2; }
+.research-steps .step p strong { background: none; color: $ink; }
+
+@media print, screen and (max-width: 640px) {
+  .research-steps { grid-template-columns: 1fr; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .research-motto { background: linear-gradient(100deg, rgba(169, 216, 245, .12), transparent); border-color: $night-line; }
+  .motto-title { color: $night-sky; }
+  .motto-sub { color: #95a1b1; }
+  .research-steps .step { background: #1b2330; border-color: $night-line; border-top-color: $night-sky; }
+  .research-steps .step-no { color: $night-sky; }
+  .research-steps .step p { color: #95a1b1; }
+  .research-steps .step p strong { color: #eef3f8; }
+}
