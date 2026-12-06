@@ -3,9 +3,8 @@
 <div class="publications">
 <div class="pub-filter">
   <button type="button" class="active" data-filter="all">All</button>
-  <button type="button" data-filter="listen">Listen</button>
-  <button type="button" data-filter="streamline">Streamline</button>
-  <button type="button" data-filter="act">Act</button>
+  <button type="button" data-filter="perception">Perception</button>
+  <button type="button" data-filter="action">Action</button>
   <button type="button" data-filter="foundation">Foundation</button>
 </div>
 <ol class="bibliography">

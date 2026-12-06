@@ -1,6 +1,6 @@
 main:
   - title: "EgoSOS: Benchmarking Streaming Off-Screen Sound Understanding for Proactive Egocentric Assistants"
-    branch: act
+    branch: action
     authors: <strong>Chaeyoung Jung</strong>, Juil Koo, Kim Jun-Seong, Teja Gollapudi, Siddhant Arora, Renjie Tao, Kai Sun, Haibin Wu, Joon Son Chung, Anuj Kumar, Ahmed Aly, Yue Liu, Seungwhan Moon, Xin Luna Dong, Zhaojiang Lin
     conference_short: arXiv
     conference: arXiv preprint, 2026.
@@ -8,7 +8,7 @@ main:
     image: ./assets/img/EgoSOS.png
 
   - title: "Keep What Audio Cannot Say: Context-Preserving Token Pruning for Omni-LLMs"
-    branch: streamline
+    branch: perception
     authors: <strong>Chaeyoung Jung*</strong>, Kyeongha Rho*, Joon Son Chung
     conference_short: arXiv
     conference: arXiv preprint, 2026.
@@ -16,7 +16,7 @@ main:
     image: ./assets/img/ContextGuard.png
 
   - title: "Fork-Merge Decoding: Enhancing Multimodal Understanding in Audio-Visual Large Language Models"
-    branch: listen
+    branch: perception
     authors: <strong>Chaeyoung Jung*</strong>, Youngjoon Jang*, Jongmin Choi, Joon Son Chung
     conference_short: EMNLP Findings
     conference: Findings of the Conference on Empirical Methods in Natural Language Processing <strong>(EMNLP Findings)</strong>, 2026.
@@ -24,7 +24,7 @@ main:
     image: ./assets/img/FMD.png
 
   - title: "Probing Cross-modal Information Hubs in Audio-Visual LLMs"
-    branch: listen
+    branch: perception
     authors: Jihoo Jung, <strong>Chaeyoung Jung</strong>, Ji-Hoon Kim, Joon Son Chung
     conference_short: ICML
     conference: International Conference on Machine Learning <strong>(ICML)</strong>, 2026.
@@ -32,7 +32,7 @@ main:
     image: ./assets/img/probing.png
 
   - title: "FastAV: Efficient Token Pruning for Audio-Visual Large Language Model Inference"
-    branch: streamline
+    branch: perception
     authors: <strong>Chaeyoung Jung</strong>, Youngjoon Jang, Seungwoo Lee, Joon Son Chung
     conference_short: ICASSP
     conference: IEEE International Conference on Acoustics, Speech and Signal Processing <strong>(ICASSP)</strong>, 2026.
@@ -41,7 +41,7 @@ main:
     
 
   - title: "AVCD: Mitigating Hallucinations in Audio-Visual Large Language Models through Contrastive Decoding"
-    branch: listen
+    branch: perception
     authors: <strong>Chaeyoung Jung*</strong>, Youngjoon Jang*, Joon Son Chung
     conference_short: NeurIPS
     conference: Conference on Neural Information Processing Systems <strong>(NeurIPS)</strong>, 2025.
