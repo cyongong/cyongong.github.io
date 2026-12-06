@@ -1,0 +1,213 @@
+// ------------------------------------------------------------
+// Pastel Sky theme — overrides on top of minimal-light
+// very light pastel sky blue, airy & minimal
+// ------------------------------------------------------------
+
+$bg:      #f7fbfe;   // page background (barely-there sky)
+$sky-50:  #eef7fd;
+$sky-100: #e2f1fb;   // soft fills
+$sky-200: #cfe8f8;   // highlight / borders
+$sky-300: #b5dcf4;   // pastel accent
+$sky-500: #6fb3de;   // links
+$sky-700: #3f86b8;   // accent text
+$ink:     #2f3742;   // body text
+$ink-2:   #6d7887;   // muted text
+$line:    #e3edf5;
+
+$night-bg:   #151b24;
+$night-line: #2a3544;
+$night-text: #d4dce6;
+$night-sky:  #a9d8f5;
+
+$serif: 'Fraunces', Georgia, serif;
+$sans:  'Raleway', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+:root { --global-theme-color: #{$sky-700}; }
+
+body {
+  background: $bg;
+  color: $ink;
+  font-family: $sans;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+// ---------- headings: serif + hairline that runs to the edge ----------
+h1, h2, h3, h4, h5, h6 { font-family: $serif; color: $ink; }
+
+section h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 2.2rem 0 1rem !important;
+}
+section h2::before {
+  content: '';
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: $sky-300;
+  box-shadow: 0 0 0 4px $sky-100;
+  flex: none;
+}
+section h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: $line;
+}
+section > h2:first-child { margin-top: 0 !important; }
+
+// key phrases get a soft highlighter underline
+strong {
+  color: $ink;
+  font-weight: 600;
+  background: linear-gradient(transparent 64%, $sky-200 64%);
+  padding: 0 1px;
+}
+
+// ---------- links ----------
+a { color: $sky-700; font-weight: 500; transition: color .15s ease; }
+a:hover { color: $sky-500; }
+
+// ---------- left profile column ----------
+header .image.avatar {
+  position: relative;
+  &::after {               // soft sky glow behind the photo
+    content: '';
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(181, 220, 244, .55) 0%, rgba(181, 220, 244, 0) 70%);
+    z-index: -1;
+  }
+}
+header .image.avatar img {
+  padding: 0;
+  margin: 20px 0 10px;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 24px rgba(111, 179, 222, .25);
+}
+header h1 {
+  font-family: $serif;
+  font-size: 26px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+header position { color: $ink; font-weight: 500; }
+autocolor, email { color: $ink-2; }
+
+.social-icons a { color: $ink-2 !important; transition: all .2s ease; }
+.social-icons a:hover {
+  background-color: $sky-100;
+  color: $sky-700 !important;
+  transform: scale(1.12);
+}
+
+// ---------- content ----------
+section {
+  box-sizing: border-box;
+  width: 690px;
+}
+section ul { padding-left: 1.2em; }
+section ul li::marker { color: $sky-300; }
+
+hr { background: $line; }
+blockquote {
+  background: linear-gradient(90deg, $sky-50, #fff);
+  border: 1px solid $sky-200;
+  border-radius: 12px;
+  font-style: normal;
+}
+
+// ---------- publications ----------
+body .publications h2.year { color: $sky-200; border-top-color: $line; }
+
+body .publications ol.bibliography li .abbr abbr.badge,
+body .publications ol.bibliography li .abbr abbr {
+  background-color: rgba(255, 255, 255, .92);
+  color: $sky-700 !important;
+  border: 1px solid $sky-200;
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(63, 134, 184, .15);
+}
+
+body .publications ol.bibliography li .teaser {
+  border-radius: 12px;
+  border: 1px solid $line;
+  box-shadow: 0 4px 16px rgba(111, 179, 222, .18);
+  background: #fff;
+}
+
+body .publications ol.bibliography li .title a { color: $ink; font-weight: 700; }
+body .publications ol.bibliography li .title a:hover { color: $sky-700; }
+body .publications ol.bibliography li .author,
+body .publications ol.bibliography li .periodical { color: $ink-2; font-size: 14px; }
+body .publications strong { background: none; padding: 0; }
+body .publications ol.bibliography li .author strong { color: $ink; font-weight: 700; }
+
+body .publications ol.bibliography li .links a.btn {
+  color: $sky-700;
+  background: #fff;
+  border: 1px solid $sky-200;
+  border-radius: 999px;
+  padding: .1rem .75rem;
+  transition: all .15s ease;
+}
+body .publications ol.bibliography li .links a.btn:hover {
+  background: $sky-100;
+  border-color: $sky-300;
+}
+
+// ---------- mobile ----------
+@media print, screen and (max-width: 960px) {
+  section { width: auto; border-color: $line; }
+}
+
+// ---------- dark mode ----------
+@media (prefers-color-scheme: dark) {
+  :root { --global-theme-color: #{$night-sky}; }
+
+  body { background: $night-bg; color: $night-text; }
+  h1, h2, h3, h4, h5, h6, header h1, header position { color: #eef3f8; }
+  section h2::before { background: $night-sky; box-shadow: 0 0 0 4px rgba(169, 216, 245, .15); }
+  section h2::after { background: $night-line; }
+  strong { color: #eef3f8; background: linear-gradient(transparent 64%, rgba(169, 216, 245, .22) 64%); }
+  body .publications strong { background: none; }
+  a { color: $night-sky; }
+  a:hover { color: #d6eefc; }
+  autocolor, email { color: #95a1b1; }
+
+  header .image.avatar::after {
+    background: radial-gradient(circle, rgba(169, 216, 245, .18) 0%, rgba(169, 216, 245, 0) 70%);
+  }
+  header .image.avatar img { border-color: $night-line; box-shadow: 0 6px 24px rgba(0, 0, 0, .4); }
+
+  .social-icons a { color: #95a1b1 !important; }
+  .social-icons a:hover { background-color: $night-line; color: $night-sky !important; }
+
+  body .publications h2.year { color: $night-line; border-top-color: $night-line; }
+  body .publications ol.bibliography li .abbr abbr {
+    background-color: $night-bg;
+    color: $night-sky !important;
+    border-color: $night-line;
+  }
+  body .publications ol.bibliography li .title a { color: #eef3f8; }
+  body .publications ol.bibliography li .author,
+  body .publications ol.bibliography li .periodical { color: #95a1b1; }
+  body .publications ol.bibliography li .teaser { border-color: $night-line; }
+  body .publications ol.bibliography li .links a.btn {
+    color: $night-sky;
+    background: transparent;
+    border-color: $night-line;
+  }
+  body .publications ol.bibliography li .links a.btn:hover {
+    background: $night-line;
+    border-color: $night-sky;
+  }
+}
