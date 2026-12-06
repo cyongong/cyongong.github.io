@@ -1,5 +1,6 @@
 main:
   - title: "EgoSOS: Benchmarking Streaming Off-Screen Sound Understanding for Proactive Egocentric Assistants"
+    branch: act
     authors: <strong>Chaeyoung Jung</strong>, Juil Koo, Kim Jun-Seong, Teja Gollapudi, Siddhant Arora, Renjie Tao, Kai Sun, Haibin Wu, Joon Son Chung, Anuj Kumar, Ahmed Aly, Yue Liu, Seungwhan Moon, Xin Luna Dong, Zhaojiang Lin
     conference_short: arXiv
     conference: arXiv preprint, 2026.
@@ -7,6 +8,7 @@ main:
     image: ./assets/img/EgoSOS.png
 
   - title: "Keep What Audio Cannot Say: Context-Preserving Token Pruning for Omni-LLMs"
+    branch: streamline
     authors: <strong>Chaeyoung Jung</strong>, Kyeongha Rho, Joon Son Chung
     conference_short: arXiv
     conference: arXiv preprint, 2026.
@@ -14,12 +16,14 @@ main:
     image: ./assets/img/ContextGuard.png
 
   - title: "Fork-Merge Decoding: Enhancing Multimodal Understanding in Audio-Visual Large Language Models"
+    branch: listen
     authors: <strong>Chaeyoung Jung*</strong>, Youngjoon Jang*, Jongmin Choi, Joon Son Chung
     conference: EMNLP findings, 2026.
     pdf: https://arxiv.org/abs/2505.20873
     image: ./assets/img/FMD.png
 
   - title: "Probing Cross-modal Information Hubs in Audio-Visual LLMs"
+    branch: listen
     authors: Jihoo Jung, <strong>Chaeyoung Jung</strong>, Ji-Hoon Kim, Joon Son Chung
     conference_short: ICML
     conference: International Conference on Machine Learning <strong>(ICML)</strong>, 2026.
@@ -27,6 +31,7 @@ main:
     image: ./assets/img/probing.png
 
   - title: "FastAV: Efficient Token Pruning for Audio-Visual Large Language Model Inference"
+    branch: streamline
     authors: <strong>Chaeyoung Jung</strong>, Youngjoon Jang, Seungwoo Lee, Joon Son Chung
     conference_short: ICASSP
     conference: IEEE International Conference on Acoustics, Speech and Signal Processing <strong>(ICASSP)</strong>, 2026.
@@ -35,6 +40,7 @@ main:
     
 
   - title: "AVCD: Mitigating Hallucinations in Audio-Visual Large Language Models through Contrastive Decoding"
+    branch: listen
     authors: <strong>Chaeyoung Jung*</strong>, Youngjoon Jang*, Joon Son Chung
     conference_short: NeurIPS
     conference: Conference on Neural Information Processing Systems <strong>(NIPS)</strong>, 2025.
@@ -43,6 +49,7 @@ main:
 
     
   - title: "InfiniteAudio: Infinite-Length Audio Generation with Consistent Acoustic Attributes"
+    branch: foundation
     authors: <strong>Chaeyoung Jung</strong>, Hojoon Ki, Ji-Hoon Kim, Junmo Kim, Joon Son Chung
     conference_short: Interspeech
     conference: Conference of the International Speech Communication Association <strong>(Interspeech)</strong>, 2025.
@@ -53,6 +60,7 @@ main:
 
 
   - title: "SEED: Speaker Embedding Enhancement Diffusion Model"
+    branch: foundation
     authors: KiHyun Nam, Jungwoo Heo, Jee-weon Jung, Gangin Park, <strong>Chaeyoung Jung</strong>, Ha-Jin Yu, Joon Son Chung
     conference_short: Interspeech
     conference: Conference of the International Speech Communication Association <strong>(Interspeech)</strong>, 2025.
@@ -60,6 +68,7 @@ main:
     image: ./assets/img/git_seed.png
 
   - title: "From Faces to Voices: Learning Hierarchical Representations for High-quality Video-to-Speech"
+    branch: foundation
     authors: Ji-Hoon Kim, Jeongsoo Choi, Jaehun Kim, <strong>Chaeyoung Jung</strong>, Joon Son Chung
     conference_short: CVPR
     conference: IEEE/CVF Conference on Computer Vision and Pattern Recognition <strong>(CVPR)</strong>, 2025.
@@ -69,6 +78,7 @@ main:
     
 
   - title: "Voicedit: Dual-condition diffusion transformer for environment-aware speech synthesis"
+    branch: foundation
     authors: Jaemin Jung*, Junseok Ahn*, <strong>Chaeyoung Jung</strong>, Tan Dat Nguyen, Youngjoon Jang, Joon Son Chung
     conference_short: ICASSP
     conference: IEEE International Conference on Acoustics, Speech and Signal Processing <strong>(ICASSP)</strong>, 2025.
@@ -77,6 +87,7 @@ main:
     image: ./assets/img/git_voicedit.png
     
   - title: "FlowAVSE: Efficient audio-visual speech enhancement with conditional flow matching"
+    branch: foundation
     authors: <strong>Chaeyoung Jung</strong>, Suyeon Lee, Ji-Hoon Kim, Joon Son Chung
     conference_short: Interspeech
     conference: Conference of the International Speech Communication Association <strong>(Interspeech)</strong>, 2024.
@@ -85,6 +96,7 @@ main:
     image: ./assets/img/git_flowavse.png
 
   - title: "Seeing through the conversation: Audio-visual speech separation based on diffusion model"
+    branch: foundation
     authors: Suyeon Lee*, <strong>Chaeyoung Jung*</strong>, Youngjoon Jang, Jaehun Kim, Joon Son Chung
     conference_short: ICASSP
     conference: IEEE International Conference on Acoustics, Speech and Signal Processing <strong>(ICASSP)</strong>, 2024.
@@ -94,6 +106,7 @@ main:
     notes: Oral
 
   - title: "Talknce: Improving active speaker detection with talk-aware contrastive learning"
+    branch: foundation
     authors: <strong>Chaeyoung Jung*</strong>, Suyeon Lee*, Kihyun Nam, Kyeongha Rho, You Jin Kim, Youngjoon Jang, Joon Son Chung
     conference_short: ICASSP
     conference: IEEE International Conference on Acoustics, Speech and Signal Processing <strong>(ICASSP)</strong>, 2024.

@@ -272,3 +272,100 @@ body .publications ol.bibliography li .links a.btn:hover {
   .research-steps .step p { color: #95a1b1; }
   .research-steps .step p strong { color: #eef3f8; }
 }
+
+// ---------- wide layout: profile further left, wider content ----------
+@media screen and (min-width: 961px) {
+  .wrapper { width: calc(100% - 64px); max-width: 1240px; }
+  header, footer { width: 250px; }
+  section { width: calc(100% - 310px); }
+}
+
+// ---------- wider, uncropped publication teasers ----------
+body .publications ol.bibliography li .pub-row { align-items: flex-start; }
+body .publications ol.bibliography li .abbr {
+  flex: 0 0 44%;
+  max-width: 420px;
+  height: auto;
+  box-sizing: border-box;
+  padding-left: 0 !important;
+  margin-bottom: 0;
+}
+body .publications ol.bibliography li .teaser {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+  margin: 4px 0;
+  object-fit: contain;
+}
+body .publications ol.bibliography li .abbr abbr { top: -6px; left: 10px; }
+body .publications ol.bibliography li { margin-bottom: 2.2rem; }
+
+@media print, screen and (max-width: 480px) {
+  body .publications ol.bibliography li .abbr { max-width: none; padding-right: 0 !important; margin-bottom: 10px; }
+  body .publications ol.bibliography li .col-sm-9 { padding-left: 0 !important; }
+}
+
+// ---------- research foundation note ----------
+.research-foundation {
+  font-size: 13.5px;
+  color: $ink-2;
+  margin: 12px 0 0;
+  span {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: $sky-700;
+    background: $sky-100;
+    border-radius: 999px;
+    padding: 1px 9px;
+    margin-right: 6px;
+  }
+  strong { background: none; color: $ink; }
+}
+
+// ---------- publication branch filter & tags ----------
+.pub-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1.6rem;
+  button {
+    font-family: $sans;
+    font-size: 13px;
+    font-weight: 600;
+    color: $ink-2;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 999px;
+    padding: 4px 14px;
+    cursor: pointer;
+    transition: all .15s ease;
+    &:hover { border-color: $sky-300; color: $sky-700; }
+    &.active { background: $sky-100; border-color: $sky-300; color: $sky-700; }
+  }
+}
+.branch-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: $sky-700;
+  background: $sky-100;
+  border-radius: 999px;
+  padding: 0 9px;
+  margin-bottom: 3px;
+}
+.branch-tag.branch-foundation { color: $ink-2; background: #eef2f6; }
+
+@media (prefers-color-scheme: dark) {
+  .research-foundation { color: #95a1b1; }
+  .research-foundation span, .branch-tag { color: $night-sky; background: rgba(169, 216, 245, .14); }
+  .research-foundation strong { color: #eef3f8; }
+  .branch-tag.branch-foundation { color: #95a1b1; background: $night-line; }
+  .pub-filter button { color: #95a1b1; background: transparent; border-color: $night-line; }
+  .pub-filter button:hover, .pub-filter button.active { color: $night-sky; border-color: $night-sky; background: rgba(169, 216, 245, .1); }
+}
