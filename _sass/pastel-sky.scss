@@ -3,15 +3,15 @@
 // very light pastel sky blue, airy & minimal
 // ------------------------------------------------------------
 
-$bg:      #f7fbfe;   // page background (barely-there sky)
+$bg:      #fbfdff;   // page background (barely-there sky)
 $sky-50:  #eef7fd;
 $sky-100: #e2f1fb;   // soft fills
 $sky-200: #cfe8f8;   // highlight / borders
 $sky-300: #b5dcf4;   // pastel accent
 $sky-500: #6fb3de;   // links
 $sky-700: #3f86b8;   // accent text
-$ink:     #2f3742;   // body text
-$ink-2:   #6d7887;   // muted text
+$ink:     #1e2530;   // body text
+$ink-2:   #4f5a69;   // muted text
 $line:    #e3edf5;
 
 $night-bg:   #151b24;
@@ -64,7 +64,7 @@ section > h2:first-child { margin-top: 0 !important; }
 strong {
   color: $ink;
   font-weight: 600;
-  background: linear-gradient(transparent 64%, $sky-200 64%);
+  background: linear-gradient(transparent 64%, $sky-100 64%);
   padding: 0 1px;
 }
 
