@@ -41,9 +41,9 @@ I work on <strong>Omni-LLMs from an audio-centric perspective</strong>. Today's 
 <p class="research-foundation"><span>Foundation</span> Built on my earlier work in <strong>audio-visual speech and audio generation</strong>.</p>
 
 ## Work Experience
-- Research Intern at **Meta Reality Lab**, Redmond, WA (2027.06 - 2027.10, Expected)
+- Research Intern at **Meta Reality Labs**, Redmond, WA (2027.06 - 2027.10, Expected)
   - Supervised by <a href="https://scholar.google.com/citations?user=HJTLcDsAAAAJ&hl=en&oi=ao">Shane Moon</a>
-- Research Intern at **Meta Reality Lab**, Menlo Park, CA (2026.06 - 2026.11)
+- Research Intern at **Meta Reality Labs**, Menlo Park, CA (2026.06 - 2026.11)
   - Supervised by <a href="https://scholar.google.com/citations?user=cPtgl3wAAAAJ&hl=en&oi=ao">Zhaojiang Lin</a>
 
 ## Education

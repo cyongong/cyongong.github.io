@@ -9,7 +9,7 @@ main:
 
   - title: "Keep What Audio Cannot Say: Context-Preserving Token Pruning for Omni-LLMs"
     branch: streamline
-    authors: <strong>Chaeyoung Jung</strong>, Kyeongha Rho, Joon Son Chung
+    authors: <strong>Chaeyoung Jung*</strong>, Kyeongha Rho*, Joon Son Chung
     conference_short: arXiv
     conference: arXiv preprint, 2026.
     pdf: https://arxiv.org/abs/2605.11605
@@ -43,7 +43,7 @@ main:
     branch: listen
     authors: <strong>Chaeyoung Jung*</strong>, Youngjoon Jang*, Joon Son Chung
     conference_short: NeurIPS
-    conference: Conference on Neural Information Processing Systems <strong>(NIPS)</strong>, 2025.
+    conference: Conference on Neural Information Processing Systems <strong>(NeurIPS)</strong>, 2025.
     pdf: https://arxiv.org/abs/2505.20862
     image: ./assets/img/AVCd.png
 
