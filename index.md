@@ -7,6 +7,7 @@ layout: homepage
   <a href="#research-direction">Research</a>
   <a href="#work-experience">Experience</a>
   <a href="#education">Education</a>
+  <a href="#selected-awards">Awards</a>
   <a href="#news">News</a>
   <a href="#publications">Publications</a>
   <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
@@ -93,6 +94,9 @@ I am always happy to connect with people working on related problems, so feel fr
   - M.S in Electrical Engineering (advisor: Prof. Joon Son Chung) 
 - Korea Advanced Institute of Science and Technology (**KAIST**), South Korea  (2018 - 2023)
   - B.S in Electrical Engineering 
+
+## Selected Awards
+- **1st Place (Winner)** in the Audio Track and 4th Place in the Audio-Visual Track, NIST Speaker Recognition Evaluation (SRE) 2024, as part of the I4U consortium
 
 ## News
 
