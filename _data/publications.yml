@@ -13,6 +13,7 @@ main:
     conference_short: arXiv
     conference: arXiv preprint, 2026.
     pdf: https://arxiv.org/abs/2612.12505
+    image: ./assets/img/OmniVol.webp
 
   - title: "Keep What Audio Cannot Say: Context-Preserving Token Pruning for Omni-LLMs"
     branch: perception
