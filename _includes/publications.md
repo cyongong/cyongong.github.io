@@ -1,17 +1,26 @@
-<h2 id="publications" style="margin: 2px 0px -15px;">Publications</h2>
+<h2 id="publications" style="margin: 2px 0px -15px;"><span id="pub-heading">Selected Publications</span></h2>
 
 <div class="publications">
-<div class="pub-filter">
-  <button type="button" class="active" data-filter="all">All</button>
+<div class="pub-controls" style="display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 1.8rem;">
+<div class="pub-filter pub-scope" style="margin:0;">
+  <button type="button" class="active" data-scope="selected">Selected</button>
+  <button type="button" data-scope="all">All publications</button>
+</div>
+<div class="pub-filter pub-branch" style="margin:0;">
+  <button type="button" class="active" data-filter="all">All topics</button>
   <button type="button" data-filter="perception">Perception</button>
   <button type="button" data-filter="action">Action</button>
   <button type="button" data-filter="foundation">Foundation</button>
+</div>
+<span id="pub-scope-note" style="font-size:13px;opacity:.7;">First-author and co-first-author (&#42;) papers</span>
 </div>
 <ol class="bibliography">
 
 {% for link in site.data.publications.main %}
 
-<li data-branch="{{ link.branch }}">
+{% assign lead = link.authors | slice: 0, 22 %}
+{% if lead == '<strong>Chaeyoung Jung' or link.authors contains '<strong>Chaeyoung Jung*' %}{% assign sel = 'true' %}{% else %}{% assign sel = 'false' %}{% endif %}
+<li data-branch="{{ link.branch }}" data-selected="{{ sel }}"{% if sel == 'false' %} style="display:none"{% endif %}>
 <div class="pub-row">
   <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
     {% if link.image %} 
@@ -57,16 +66,36 @@
 
 <script>
 (function () {
-  var buttons = document.querySelectorAll('.pub-filter button');
+  var scopeButtons = document.querySelectorAll('.pub-scope button');
+  var branchButtons = document.querySelectorAll('.pub-branch button');
   var items = document.querySelectorAll('.publications ol.bibliography > li');
-  buttons.forEach(function (btn) {
+  var heading = document.getElementById('pub-heading');
+  var note = document.getElementById('pub-scope-note');
+  var scope = 'selected';
+  var branch = 'all';
+  function apply() {
+    items.forEach(function (li) {
+      var inScope = scope === 'all' || li.getAttribute('data-selected') === 'true';
+      var inBranch = branch === 'all' || li.getAttribute('data-branch') === branch;
+      li.style.display = (inScope && inBranch) ? '' : 'none';
+    });
+    if (heading) heading.textContent = scope === 'all' ? 'All Publications' : 'Selected Publications';
+    if (note) note.style.display = scope === 'all' ? 'none' : '';
+  }
+  scopeButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var f = btn.getAttribute('data-filter');
-      buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
-      items.forEach(function (li) {
-        li.style.display = (f === 'all' || li.getAttribute('data-branch') === f) ? '' : 'none';
-      });
+      scope = btn.getAttribute('data-scope');
+      scopeButtons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      apply();
     });
   });
+  branchButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      branch = btn.getAttribute('data-filter');
+      branchButtons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      apply();
+    });
+  });
+  apply();
 })();
 </script>
