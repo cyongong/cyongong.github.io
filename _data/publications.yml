@@ -5,6 +5,7 @@ main:
     conference_short: arXiv
     conference: arXiv preprint, 2026.
     pdf: https://arxiv.org/abs/2612.01461
+    page: https://cyongong.github.io/egosos/
     image: ./assets/img/EgoSOS.png
 
   - title: "OmniVol: Cross-Modal Budget Allocation for Omni-LLMs"
@@ -45,6 +46,7 @@ main:
     conference_short: Odyssey
     conference: The Speaker and Language Recognition Workshop <strong>(Odyssey)</strong>, 2026.
     pdf: https://www.isca-archive.org/odyssey_2026/colibro26_odyssey.pdf
+    image: ./assets/img/I4U.webp
 
   - title: "FastAV: Efficient Token Pruning for Audio-Visual Large Language Model Inference"
     branch: perception
