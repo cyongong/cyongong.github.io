@@ -3,13 +3,13 @@
 // very light pastel sky blue, airy & minimal
 // ------------------------------------------------------------
 
-$bg:      #fbfdff;   // page background (barely-there sky)
+$bg:      #ffffff;   // page background (pure white)
 $sky-50:  #eef7fd;
 $sky-100: #e2f1fb;   // soft fills
 $sky-200: #cfe8f8;   // highlight / borders
 $sky-300: #b5dcf4;   // pastel accent
 $sky-500: #6fb3de;   // links
-$sky-700: #3f86b8;   // accent text
+$sky-700: #1f5fa0;   // accent text + links (deep blue)
 $ink:     #1e2530;   // body text
 $ink-2:   #4f5a69;   // muted text
 $line:    #e3edf5;
@@ -70,7 +70,7 @@ strong {
 
 // ---------- links ----------
 a { color: $sky-700; font-weight: 500; transition: color .15s ease; }
-a:hover { color: $sky-500; }
+a:hover { color: #3f86b8; }
 
 // ---------- left profile column ----------
 header .image.avatar {
@@ -341,7 +341,7 @@ body .publications ol.bibliography li { margin-bottom: 2.2rem; }
     font-size: 13px;
     font-weight: 600;
     letter-spacing: .01em;
-    color: $sky-500;
+    color: $sky-700;
     background: transparent;
     border: 0;
     border-radius: 999px;
