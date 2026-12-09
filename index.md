@@ -2,6 +2,15 @@
 layout: homepage
 ---
 
+<nav class="page-nav" aria-label="Sections">
+  <a href="#about-me">About</a>
+  <a href="#research-direction">Research</a>
+  <a href="#work-experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#news">News</a>
+  <a href="#publications">Publications</a>
+</nav>
+
 ## About Me
 
 <p style="font-size: 16px;">
@@ -22,6 +31,7 @@ In more concrete terms, I am interested in omni-modal LLMs, streaming and proact
 ## Work Experience
 - Research Intern at **Meta Reality Labs**, Menlo Park, CA (2026.06 - 2026.11)
   - Supervised by <a href="https://scholar.google.com/citations?user=cPtgl3wAAAAJ&hl=en&oi=ao">Zhaojiang Lin</a>
+- Intern at **Samsung Electronics**, Hwaseong, South Korea (2021.09 - 2022.02)
 
 ## Education
 - Korea Advanced Institute of Science and Technology (**KAIST**), South Korea  (2025 - Present)
