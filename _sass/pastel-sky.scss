@@ -505,9 +505,9 @@ section h2 { scroll-margin-top: 80px; }
 
 @media screen and (min-width: 961px) {
   header, section { padding-top: 2.4em; }
-  .page-nav { gap: 30px; padding: 0 32px 0 342px; }
+  .page-nav { gap: 30px; padding: 0 90px 0 400px; }
 }
-@media screen and (min-width: 1304px) {
+@media screen and (min-width: 1436px) {
   .page-nav { padding: 0 calc(50% - 620px) 0 calc(50% - 310px); }
 }
 
