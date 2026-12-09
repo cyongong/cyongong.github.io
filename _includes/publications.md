@@ -12,7 +12,6 @@
   <button type="button" data-filter="action">Action</button>
   <button type="button" data-filter="foundation">Foundation</button>
 </div>
-<span id="pub-scope-note" style="font-size:13px;opacity:.7;">First-author and co-first-author (&#42;) papers</span>
 </div>
 <ol class="bibliography">
 
@@ -70,7 +69,6 @@
   var branchButtons = document.querySelectorAll('.pub-branch button');
   var items = document.querySelectorAll('.publications ol.bibliography > li');
   var heading = document.getElementById('pub-heading');
-  var note = document.getElementById('pub-scope-note');
   var scope = 'selected';
   var branch = 'all';
   function apply() {
@@ -80,7 +78,6 @@
       li.style.display = (inScope && inBranch) ? '' : 'none';
     });
     if (heading) heading.textContent = scope === 'all' ? 'All Publications' : 'Selected Publications';
-    if (note) note.style.display = scope === 'all' ? 'none' : '';
   }
   scopeButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
