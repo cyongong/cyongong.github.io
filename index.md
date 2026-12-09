@@ -82,7 +82,6 @@ I am always happy to connect with people working on related problems, so feel fr
 </p>
 
 ## Work Experience
-- Incoming Research Intern at **Meta**, Redmond, WA (2027.06 - 2027.10)
 - Research Intern at **Meta Reality Labs**, Menlo Park, CA (2026.06 - 2026.11)
   - Supervised by <a href="https://scholar.google.com/citations?user=cPtgl3wAAAAJ&hl=en&oi=ao">Zhaojiang Lin</a>
 - Intern at **Samsung Electronics**, Hwaseong, South Korea (2021.09 - 2022.02)
