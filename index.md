@@ -53,3 +53,21 @@ In more concrete terms, I am interested in omni-modal LLMs, streaming and proact
 {% include_relative _includes/publications.md %}
 
 {% include_relative _includes/services.md %}
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.page-nav a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function update() {
+    var current = 0;
+    targets.forEach(function (el, i) {
+      if (el && el.getBoundingClientRect().top <= 100) current = i;
+    });
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2) current = links.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
