@@ -90,6 +90,7 @@ I am always happy to connect with people working on related problems, so feel fr
 
 ## News
 
+- **[Dec. 2026]** Two preprints from my internship at Meta, <a href="https://arxiv.org/abs/2612.01461">EgoSOS</a> and <a href="https://arxiv.org/abs/2612.12505">OmniVol</a>, are now on arXiv.
 - **[Sep. 2026]** One paper is accepted to EMNLP findings 2026.
 - **[May. 2026]** One paper is accepted to ICML 2026.
 - **[Jan. 2026]** One paper is accepted to ICASSP 2026.
