@@ -108,7 +108,7 @@ I am always happy to connect with people working on related problems, so feel fr
   - B.S in Electrical Engineering 
 
 ## Selected Awards
-- **1st Place (Winner)** in the Audio Track and 4th Place in the Audio-Visual Track, NIST Speaker Recognition Evaluation (SRE) 2024, as part of the I4U consortium (in collaboration with Microsoft Italy and others)
+- **1st Place (Winner)** in the Audio Track and 4th Place in the Audio-Visual Track, NIST Speaker Recognition Evaluation (SRE) 2024, as part of the I4U consortium (in collaboration with **Microsoft Italy** and others)
 
 {% include_relative _includes/services.md %}
 
