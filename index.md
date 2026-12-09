@@ -10,6 +10,7 @@ layout: homepage
   <a href="#selected-awards">Awards</a>
   <a href="#news">News</a>
   <a href="#publications">Publications</a>
+  <a href="#academic-service">Service</a>
   <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
 </nav>
 
@@ -96,7 +97,7 @@ I am always happy to connect with people working on related problems, so feel fr
   - B.S in Electrical Engineering 
 
 ## Selected Awards
-- **1st Place (Winner)** in the Audio Track and 4th Place in the Audio-Visual Track, NIST Speaker Recognition Evaluation (SRE) 2024, as part of the I4U consortium
+- **1st Place (Winner)** in the Audio Track and 4th Place in the Audio-Visual Track, NIST Speaker Recognition Evaluation (SRE) 2024, as part of the I4U consortium (in collaboration with Microsoft Italy and others)
 
 ## News
 
