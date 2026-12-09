@@ -450,39 +450,72 @@ body .publications ol.bibliography li .periodical strong {
   body .publications ol.bibliography li .author strong { color: #eef3f8; }
 }
 
-// ---------- section navigation (top of page) ----------
+// ---------- section navigation (fixed bar across the top) ----------
 html { scroll-behavior: smooth; }
-section h2 { scroll-margin-top: 72px; }
+body { padding-top: 56px; }
+section h2 { scroll-margin-top: 80px; }
 .page-nav {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 20;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 56px;
+  box-sizing: border-box;
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 10px 0;
-  margin: 0 0 1rem;
-  background: rgba($bg, .88);
+  align-items: center;
+  justify-content: flex-end;
+  gap: 30px;
+  padding: 0 calc(50% - 480px);
+  margin: 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  background: rgba($bg, .92);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid $line;
   a {
+    position: relative;
+    flex: none;
+    padding: 6px 0;
     font-family: $sans;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 600;
     letter-spacing: .01em;
-    color: $sky-700;
+    color: $ink-2;
     text-decoration: none;
-    border-radius: 999px;
-    padding: 5px 14px;
-    transition: background .18s ease, color .18s ease;
-    &:hover { color: #fff; background: linear-gradient(135deg, #8ec9ee 0%, #5fa9d8 100%); }
+    transition: color .18s ease;
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: $sky-500;
+      transform: scaleX(0);
+      transition: transform .22s ease;
+    }
+    &:hover, &.is-active { color: $ink; }
+    &.is-active::after { transform: scaleX(1); }
   }
 }
-.page-nav + h2 { margin-top: .6rem !important; }
+.page-nav + h2 { margin-top: 0 !important; }
+
+@media screen and (min-width: 961px) {
+  header, section { padding-top: 2.4em; }
+}
+@media print, screen and (max-width: 1010px) {
+  .page-nav { padding: 0 22px; }
+}
+@media print, screen and (max-width: 960px) {
+  .page-nav { justify-content: flex-start; gap: 22px; }
+}
 
 @media (prefers-color-scheme: dark) {
-  .page-nav { background: rgba($night-bg, .88); border-bottom-color: $night-line; }
-  .page-nav a { color: $night-sky; }
-  .page-nav a:hover { color: $night-bg; background: $night-sky; }
+  .page-nav { background: rgba($night-bg, .92); border-bottom-color: $night-line; }
+  .page-nav a { color: #95a1b1; }
+  .page-nav a:hover, .page-nav a.is-active { color: #eef3f8; }
+  .page-nav a::after { background: $night-sky; }
 }
