@@ -9,7 +9,60 @@ layout: homepage
   <a href="#education">Education</a>
   <a href="#news">News</a>
   <a href="#publications">Publications</a>
+  <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
 </nav>
+
+<script>
+(function () {
+  var KEY = 'theme';
+  var btn = document.getElementById('theme-toggle');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var feature = /\(\s*prefers-color-scheme:\s*dark\s*\)/;
+  var rules = [];
+  function collect(list) {
+    for (var i = 0; i < list.length; i++) {
+      var rule = list[i];
+      if (rule.media && rule.cssRules) {
+        if (feature.test(rule.media.mediaText)) rules.push({ rule: rule, original: rule.media.mediaText });
+        collect(rule.cssRules);
+      }
+    }
+  }
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    try { collect(document.styleSheets[i].cssRules); } catch (e) {}
+  }
+  function stored() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function isDark() {
+    var s = stored();
+    return s ? s === 'dark' : mq.matches;
+  }
+  function apply() {
+    var s = stored();
+    var dark = isDark();
+    rules.forEach(function (r) {
+      r.rule.media.mediaText = !s ? r.original : (dark ? r.original.replace(feature, '(min-width: 0px)') : 'not all');
+    });
+    if (btn) {
+      btn.firstElementChild.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      try {
+        if ((next === 'dark') === mq.matches) localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, next);
+      } catch (e) {}
+      apply();
+    });
+  }
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+  apply();
+})();
+</script>
 
 ## About Me
 
