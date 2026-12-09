@@ -39,6 +39,13 @@ main:
     pdf: https://arxiv.org/abs/2605.10815
     image: ./assets/img/probing.png
 
+  - title: "I4U's Official and Streamlined Audio Systems for NIST SRE24"
+    branch: foundation
+    authors: Daniele Colibro, Claudio Vair, Youzhi Tu, Junjie Li, Zilong Huang, Yijia Chen, Kong Aik Lee, Man-Wai Mak, Jagabandhu Mishra, Vishwanath Singh, Xi Xuan, Manasi Chhibber, Oguzhan Kurnaz, Tomi Kinnunen, Suyeon Lee, <strong>Chaeyoung Jung</strong>, Kihyun Nam, Joon Son Chung, Shuai Wang
+    conference_short: Odyssey
+    conference: The Speaker and Language Recognition Workshop <strong>(Odyssey)</strong>, 2026.
+    pdf: https://www.isca-archive.org/odyssey_2026/colibro26_odyssey.pdf
+
   - title: "FastAV: Efficient Token Pruning for Audio-Visual Large Language Model Inference"
     branch: perception
     authors: <strong>Chaeyoung Jung</strong>, Youngjoon Jang, Seungwoo Lee, Joon Son Chung
