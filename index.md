@@ -78,7 +78,7 @@ My research goal is to build <strong>embodied agents that understand and act on 
 </p>
 
 <p style="font-size: 16px;">
-In more concrete terms, I am interested in omni-modal LLMs, streaming and proactive assistants, and audio-driven action for egocentric and embodied agents.
+I am always happy to connect with people working on related problems, so feel free to reach out by email!
 </p>
 
 ## Work Experience
