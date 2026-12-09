@@ -6,10 +6,10 @@ layout: homepage
   <a href="#about-me">About</a>
   <a href="#research-direction">Research</a>
   <a href="#work-experience">Experience</a>
-  <a href="#education">Education</a>
-  <a href="#selected-awards">Awards</a>
   <a href="#news">News</a>
   <a href="#publications">Publications</a>
+  <a href="#education">Education</a>
+  <a href="#selected-awards">Awards</a>
   <a href="#academic-service">Service</a>
   <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
 </nav>
@@ -88,17 +88,6 @@ I am always happy to connect with people working on related problems, so feel fr
   - Supervised by <a href="https://scholar.google.com/citations?user=cPtgl3wAAAAJ&hl=en&oi=ao">Zhaojiang Lin</a>
 - Intern at **Samsung Electronics**, Hwaseong, South Korea (2021.09 - 2022.02)
 
-## Education
-- Korea Advanced Institute of Science and Technology (**KAIST**), South Korea  (2025 - Present)
-  - Ph.D in Electrical Engineering (advisor: Prof. Joon Son Chung) 
-- Korea Advanced Institute of Science and Technology (**KAIST**), South Korea  (2023 - 2025)
-  - M.S in Electrical Engineering (advisor: Prof. Joon Son Chung) 
-- Korea Advanced Institute of Science and Technology (**KAIST**), South Korea  (2018 - 2023)
-  - B.S in Electrical Engineering 
-
-## Selected Awards
-- **1st Place (Winner)** in the Audio Track and 4th Place in the Audio-Visual Track, NIST Speaker Recognition Evaluation (SRE) 2024, as part of the I4U consortium (in collaboration with Microsoft Italy and others)
-
 ## News
 
 - **[Sep. 2026]** One paper is accepted to EMNLP findings 2026.
@@ -109,6 +98,17 @@ I am always happy to connect with people working on related problems, so feel fr
 - **[Mar. 2025]** I started Ph.D course in <a href="https://mm.kaist.ac.kr">MMAI</a>, KAIST!
 
 {% include_relative _includes/publications.md %}
+
+## Education
+- Korea Advanced Institute of Science and Technology (**KAIST**), South Korea  (2025 - Present)
+  - Ph.D in Electrical Engineering (advisor: Prof. Joon Son Chung) 
+- Korea Advanced Institute of Science and Technology (**KAIST**), South Korea  (2023 - 2025)
+  - M.S in Electrical Engineering (advisor: Prof. Joon Son Chung) 
+- Korea Advanced Institute of Science and Technology (**KAIST**), South Korea  (2018 - 2023)
+  - B.S in Electrical Engineering 
+
+## Selected Awards
+- **1st Place (Winner)** in the Audio Track and 4th Place in the Audio-Visual Track, NIST Speaker Recognition Evaluation (SRE) 2024, as part of the I4U consortium (in collaboration with Microsoft Italy and others)
 
 {% include_relative _includes/services.md %}
 
