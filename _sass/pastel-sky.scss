@@ -528,3 +528,30 @@ section h2 { scroll-margin-top: 80px; }
   .page-nav .theme-toggle { color: #95a1b1; border-color: $night-line; }
   .page-nav .theme-toggle:hover { color: $night-sky; background: rgba(169, 216, 245, .1); border-color: $night-sky; }
 }
+
+// On-demand spatial audio demo
+#at-home { margin: 0 0 20px; scroll-margin: 72px 0 16px; }
+#demo-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 8px 14px;
+  color: #264d70;
+  background: transparent;
+  font: 600 14px/1.4 $sans;
+  border: 1px solid #cfdae4;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#demo-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+#demo-toggle svg:last-child { margin-left: 3px; }
+#demo-toggle[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+#demo-toggle:hover { background: #f5f8fa; border-color: #96aebf; }
+#demo-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#demo-panel { max-width: 740px; margin: 14px auto 0; }
+#demo-panel iframe { display: block; width: 100%; height: clamp(382px, 49vw, 450px); border: 0; border-radius: 14px; }
+@media (prefers-color-scheme: dark) {
+  #demo-toggle { color: $night-sky; border-color: #47596b; }
+  #demo-toggle:hover { background: $night-line; }
+}
