@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>At Home with Chaeyoung · Chaeyoung Jung</title>
+<title>Spatial audio demo</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#192f49;--muted:#576e86;--blue:#2867a2;--line:#d9e8f4;--soft:#eff7fe}
@@ -9,19 +9,19 @@ body{margin:0;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"S
 body.emb{display:block;background:transparent;min-height:0}
 main{width:min(1040px,96vw);margin:22px auto;border-radius:24px;background:white;border:1px solid var(--line);overflow:hidden;box-shadow:0 15px 48px #284b7010}
 .emb main{margin:0;box-shadow:none;width:100%;border-radius:16px}
-header,footer,.row,button,a,.tools,.info{display:flex;align-items:center}
-header,footer,.row{justify-content:space-between}
-header{padding:18px 23px 16px;gap:6px}
-h1{font:600 clamp(22px,3.2vw,34px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:0}
-header p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.row,button,.tools{display:flex;align-items:center}
+.row{justify-content:space-between}
+
+
+
 .tools{gap:7px}
-button,a{justify-content:center;gap:7px;color:inherit;cursor:pointer;text-decoration:none;border:0;padding:0;background:none;-webkit-tap-highlight-color:transparent}
+button{justify-content:center;gap:7px;color:inherit;cursor:pointer;text-decoration:none;border:0;padding:0;background:none;-webkit-tap-highlight-color:transparent}
 button{font:600 13px/1.25 Arial,sans-serif;transition:background .15s,border-color .15s,color .15s}
-button:focus-visible,a:focus-visible,.view:focus-visible{outline:3px solid #508bc9;outline-offset:-3px}
+button:focus-visible,.view:focus-visible{outline:3px solid #508bc9;outline-offset:-3px}
 svg{height:19px;width:19px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .tools button,.swap{border-radius:50%;height:36px;width:36px;color:var(--blue);border:1px solid var(--line)}
 .tools button:hover,.swap:hover,.tools [aria-pressed=true]{background:var(--soft)}
-#world{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 31%;background:linear-gradient(157deg,#f4faff,#deedfa 85%);border-block:1px solid var(--line);isolation:isolate}
+#world{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 31%;background:linear-gradient(157deg,#f4faff,#deedfa 85%);isolation:isolate}
 canvas{display:block;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .view{position:relative;touch-action:none;cursor:grab;user-select:none;outline-offset:-3px}
 .view:active{cursor:grabbing}
@@ -57,15 +57,15 @@ aside{display:flex;flex-direction:column;background:#fff;justify-content:center;
 #choices button{border:1px solid #d0e4f5;height:43px;border-radius:12px;color:var(--blue);background:#f5faff;gap:8px;position:relative}
 #choices button:hover{background:#e3f2ff;border-color:#8ebede}
 #choices button.active{background:#23639d;color:white;border-color:#23639d}
-footer{padding:13px 22px;color:var(--muted);font-size:12px;gap:12px}
-footer a{color:var(--blue);font-weight:600;white-space:nowrap;gap:3px}
-footer svg{width:15px}
-.info{gap:7px}
+
+
+
+
 #controls{display:grid;gap:12px}
 #problem{padding:30px;position:absolute;inset:0;background:#e6f5ff;z-index:5}
 @media(max-width:875px){#world{grid-template-columns:minmax(0,1fr) 34%}aside{padding:13px;gap:9px}#choices button{font-size:12px;gap:4px;height:39px}#choices svg{width:16px}#say{font-size:13px}#tip{font-size:11px}#big{min-height:388px}#controls{gap:6px}#status{min-height:80px}.eyetag{font-size:13px}}
-@media(max-width:699px){header{padding:14px 15px}header p{font-size:12px;max-width:34ch}.tools{gap:4px}.tools button{width:31px;height:31px}#world{display:block}#big{min-height:0;height:auto;aspect-ratio:1.31}aside{display:grid;grid-template-columns:46% minmax(0,1fr);border-left:none;gap:6px 12px;padding:10px 14px 14px}#mini{aspect-ratio:1.4}#controls{display:contents}#choices{grid-column:1/-1;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}#choices button{flex-direction:column;height:54px;gap:4px;font-size:11px}#status{grid-column:2;grid-row:1/3;align-self:center;min-height:0}#phase{font-size:10px}#say{font-size:13px}footer{font-size:11px;padding:10px 14px}.eyetag{font-size:12px;gap:4px}.eyetag svg{width:20px}.swap{height:28px;width:28px}#tip{bottom:7px}.hide{display:none}#camera b{font-size:8px;top:6px;left:6px}#bearing{font-size:9px}}
-@media(max-width:380px){header{padding:12px 10px}header p{max-width:24ch}.eyetag{font-size:11px}#tip{font-size:10px}#say{font-size:12px}.tools button{width:29px;height:29px}aside{padding:8px;gap:5px 8px}.eyetag svg{display:none}#phase{letter-spacing:0}#choices button{font-size:10px}h1{font-size:20px}}
+@media(max-width:699px){.tools{gap:4px}.tools button{width:31px;height:31px}#world{display:block}#big{min-height:0;height:auto;aspect-ratio:1.31}aside{display:grid;grid-template-columns:46% minmax(0,1fr);border-left:none;gap:6px 12px;padding:10px 14px 14px}#mini{aspect-ratio:1.4}#controls{display:contents}#choices{grid-column:1/-1;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}#choices button{flex-direction:column;height:54px;gap:4px;font-size:11px}#status{grid-column:2;grid-row:1/3;align-self:center;min-height:0}#phase{font-size:10px}#say{font-size:13px}.eyetag{font-size:12px;gap:4px}.eyetag svg{width:20px}.swap{height:28px;width:28px}#tip{bottom:7px}#camera b{font-size:8px;top:6px;left:6px}#bearing{font-size:9px}}
+@media(max-width:380px){.eyetag{font-size:11px}#tip{font-size:10px}#say{font-size:12px}.tools button{width:29px;height:29px}aside{padding:8px;gap:5px 8px}.eyetag svg{display:none}#phase{letter-spacing:0}#choices button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #world{grid-template-columns:minmax(0,1fr) 32%}
@@ -82,8 +82,15 @@ aside{padding:14px 17px;gap:10px}
 #avatar{font-size:12px;font-weight:700}
 #camera b{text-transform:uppercase}
 @media(max-width:875px){#world{grid-template-columns:minmax(0,1fr) 35%}aside{padding:12px}#big{min-height:395px}#status{min-height:109px}#decision button{font-size:11px;padding:9px 6px}#notice{font-size:12px}}
-@media(max-width:699px){#big{aspect-ratio:1.35;min-height:0}h1{font-size:clamp(17px,5vw,27px)}#status{min-height:0}#notice{font-size:11px;padding:5px 7px;bottom:6%;line-height:1.25;inset-inline:4%}#notice strong{font-size:8px}#say{font-size:12px}#decision{gap:4px;flex-wrap:wrap}#decision button{font-size:11px;padding:8px 4px}#mini{aspect-ratio:1.27}aside{gap:6px 10px}#big #notice{font-size:13px}#phase{font-size:9px;letter-spacing:.04em}#big #notice strong{font-size:10px}}
-@media(max-width:390px){header{padding:12px 9px}.tools button{width:28px;height:28px}h1{font-size:17px}header p{font-size:11px}.eyetag svg{display:none}aside{padding:8px;gap:5px 8px}#decision button{font-size:10px}#tip{font-size:10px}#say{font-size:11.5px}}
+@media(max-width:699px){#big{aspect-ratio:1.35;min-height:0}#status{min-height:0}#notice{font-size:11px;padding:5px 7px;bottom:6%;line-height:1.25;inset-inline:4%}#notice strong{font-size:8px}#say{font-size:12px}#decision{gap:4px;flex-wrap:wrap}#decision button{font-size:11px;padding:8px 4px}#mini{aspect-ratio:1.27}aside{gap:6px 10px}#big #notice{font-size:13px}#phase{font-size:9px;letter-spacing:.04em}#big #notice strong{font-size:10px}}
+@media(max-width:390px){.tools button{width:28px;height:28px}.eyetag svg{display:none}aside{padding:8px;gap:5px 8px}#decision button{font-size:10px}#tip{font-size:10px}#say{font-size:11.5px}}
+
+.tools{position:absolute;z-index:5;right:calc(32% + 10px);top:10px;gap:5px}
+.tools button{width:32px;height:32px;background:rgba(255,255,255,.92);box-shadow:0 1px 4px #314d7210}
+.tools button[aria-pressed=true]{background:#dfedfb;border-color:#aecfe9}
+.tools svg{width:17px;height:17px}
+@media(max-width:875px){.tools{right:calc(35% + 8px);top:8px}}
+@media(max-width:699px){.tools{right:7px;top:7px;gap:3px}.tools button{width:28px;height:28px}.tools svg{width:15px;height:15px}}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4"/></symbol>
@@ -99,16 +106,13 @@ aside{padding:14px 17px;gap:10px}
 <symbol id="cloud" viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 0-8 7 7 0 0 1 13 2 3.5 3.5 0 0 1 1 6M8 13l-2 6m7-6-3 9m8-9-2 6"/></symbol>
 <symbol id="spin" viewBox="0 0 24 24"><path d="M5 15a10 6 0 1 1 8 3M9 21l-5-6 7-1"/></symbol>
 <symbol id="tap" viewBox="0 0 24 24"><path d="M5 3l15 10-7 1 4 7-3 1-4-7-5 5z"/></symbol>
-<symbol id="headphones" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 0 1 18 0v5M3 13h4v7H5q-2 0-2-3zm18 0h-4v7h2q2 0 2-3z"/></symbol>
-<symbol id="link" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 </defs></svg>
 <main>
-<header><div><h1>At Home with Chaeyoung</h1><p>I’m in bed. What should my glasses tell me?</p></div>
+<div id="world">
 <div class="tools"><button id="avatar" aria-pressed="true" title="Switch to the 3D character" aria-label="Switch to the 3D character"><span>3D</span></button>
 <button id="listen" aria-pressed="false" title="Enable the microphone and clap to get my attention" aria-label="Listen for a clap"><svg><use href="#mic"/></svg></button>
 <button id="mute" title="Mute sounds" aria-label="Mute sounds" aria-pressed="false"><svg><use href="#sound"/></svg></button>
-<button id="home" title="Return to bed" aria-label="Return to bed"><svg><use href="#reset"/></svg></button></div></header>
-<div id="world">
+<button id="home" title="Reset view" aria-label="Reset view"><svg><use href="#reset"/></svg></button></div>
 <div id="big" class="view" tabindex="0" aria-label="Room. Drag to rotate, tap to walk, or use the arrow keys.">
 <div class="overlay" id="tip"><span><svg><use href="#spin"/></svg>Drag to rotate</span> · <span><svg><use href="#tap"/></svg>Tap the floor to walk</span></div>
 <div class="overlay" id="ripple" hidden><svg><use href="#wave"/></svg></div></div>
@@ -117,7 +121,7 @@ aside{padding:14px 17px;gap:10px}
 <div id="mini" class="view" tabindex="0" aria-label="First-person view. Drag to look around.">
 <div id="camera" class="overlay"><b id="where">Bedroom</b><div id="notice" hidden></div><span id="bearing" hidden></span></div></div>
 <div id="controls"><div id="status" role="status"><div id="phase"><svg><use href="#wave"/></svg><span>Listening</span></div>
-<p id="say">Play a sound outside my bedroom to see what my glasses pick up.</p><div id="decision" hidden><button id="visit">Go check</button><button id="stay">Stay in bed</button></div></div>
+<p id="say">Select a sound to hear it in 3D.</p><div id="decision" hidden><button id="visit">Go check</button><button id="stay">Stay here</button></div></div>
 <div id="choices">
 <button data-id="0"><svg><use href="#pot"/></svg>Kettle</button>
 <button data-id="1"><svg><use href="#bell"/></svg>Doorbell</button>
@@ -125,7 +129,6 @@ aside{padding:14px 17px;gap:10px}
 <button data-id="3"><svg><use href="#cloud"/></svg>Rain</button></div></div></aside>
 <div id="problem" hidden>This room needs WebGL. Open the downloaded HTML in a browser with hardware acceleration enabled.</div>
 </div>
-<footer><div class="info"><svg><use href="#headphones"/></svg><span>Try headphones<span class="hide"> for spatial audio</span></span></div><a href="https://cyongong.github.io/egosos/" target="_blank" rel="noopener">EgoSOS <svg><use href="#link"/></svg></a></footer>
 </main>
 <script>if(self!==top)document.body.classList.add('emb')</script>
 <script>/*The MIT License
@@ -980,7 +983,7 @@ function findRoute(goal){
 const choices=[...document.querySelectorAll('#choices button')],ripple=$('#ripple'),bearing=$('#bearing');
 let mode='idle',age=0,id=-1,time=0,step=0,path=[],baseYaw=yaw,goalYaw=yaw,goalPitch=pitch,move=0,anim=0,active=false;
 function status(a,b){$('#phase span').textContent=a;$('#say').textContent=b}
-function idle(){status(stream?'Mic on':rest>.5?'Resting in bed':'Listening',stream?'Clap once to get my attention. Tap the mic again to stop listening.':rest>.5?'Play a sound outside my bedroom to see what my glasses pick up.':'Play another sound or tap the bed to go back.')}
+function idle(){status(stream?'Mic on':'Listening',stream?'Clap once to get my attention. Tap the mic again to stop listening.':rest>.5?'Select a sound to hear it in 3D.':'Select another sound or tap the floor to move.')}
 function setMode(m){mode=m;age=0}
 function stopEffects(){
  decision.hidden=notice.hidden=true;
@@ -1016,21 +1019,21 @@ function walk(goal,m){
 let destination=null,afterRise='turn',fromBed=true;
 function rise(next){afterRise=next;setMode('rise')}
 function go(p){cancel();destination=p;if(rest>0)rise('explore');else walk(p,'explore');status('Exploring','I’ll walk there. Try a sound from this spot.')}
-function returnHome(){cancel();if(rest>.96){pos.copy(pillow);rest=1;goalYaw=startYaw;goalPitch=startPitch;idle();return}if(rest>0){setMode('lie');return}walk(origin,'return');status('Going back','Time to get back into bed.')}
+function returnHome(){cancel();if(rest>.96){pos.copy(pillow);rest=1;goalYaw=startYaw;goalPitch=startPitch;idle();return}if(rest>0){setMode('lie');return}walk(origin,'return');status('Going back','Returning to the starting point.')}
 function notifyGlasses(){
  const [loc,what,question]=alerts[id];
  setMode(id===3?'rain':'alert');
  notice.innerHTML='<strong>'+loc+'</strong>'+what;notice.hidden=false;
  if(id===3){notice.hidden=true;status('No alert needed',rest>.5?question:'It’s only rain. I’ll stay here.');return}
  pingGlass();status('Glasses alert',question);
- decision.hidden=false;$('#stay').textContent=rest>.5?'Stay in bed':'Stay here';
+ decision.hidden=false;$('#stay').textContent='Stay here';
 }
 $('#visit').onclick=()=>{
  decision.hidden=notice.hidden=true;fromBed=rest>0;
  if(fromBed){rise('turn');status('Getting up',sounds[id].walk)}
  else{setMode('turn');status('Turning',sounds[id].walk)}
 };
-$('#stay').onclick=()=>{cancel();goalYaw=rest>.5?startYaw:yaw;goalPitch=rest>.5?startPitch:pitch;status('Dismissed',rest>.5?'I’ll stay in bed. My glasses are still listening.':'I’ll stay here and keep listening.')};
+$('#stay').onclick=()=>{cancel();goalYaw=rest>.5?startYaw:yaw;goalPitch=rest>.5?startPitch:pitch;status('Dismissed','I’ll stay here and keep listening.')};
 
 function update(dt){
  age+=dt;time+=dt;
