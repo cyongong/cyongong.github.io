@@ -4,7 +4,7 @@
 <title>Spatial audio demo</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#192f49;--muted:#576e86;--blue:#2867a2;--line:#d9e8f4;--soft:#eff7fe}
+:root{--ink:#263846;--muted:#576e86;--blue:#335674;--line:#dce3e8;--soft:#f3f6f8}
 body{margin:0;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100svh;display:grid;place-items:center;background:#f7fafd}
 body.emb{display:block;background:transparent;min-height:0}
 main{width:min(1040px,96vw);margin:22px auto;border-radius:24px;background:white;border:1px solid var(--line);overflow:hidden;box-shadow:0 15px 48px #284b7010}
@@ -50,13 +50,13 @@ aside{display:flex;flex-direction:column;background:#fff;justify-content:center;
 @keyframes ping{to{transform:scale(2.1);opacity:0}}
 [hidden]{display:none!important}
 #status{min-height:78px;position:relative;z-index:2}
-#phase{color:var(--blue);font:600 11px/18px monospace;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:6px}
+#phase{color:var(--blue);font:600 11px/18px Arial,sans-serif;text-transform:uppercase;letter-spacing:.075em;display:flex;align-items:center;gap:6px}
 #phase svg{width:17px}
 #say{font-size:14px;line-height:1.45;margin:5px 0 0;text-wrap:pretty}
 #choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-#choices button{border:1px solid #d0e4f5;height:43px;border-radius:12px;color:var(--blue);background:#f5faff;gap:8px;position:relative}
-#choices button:hover{background:#e3f2ff;border-color:#8ebede}
-#choices button.active{background:#23639d;color:white;border-color:#23639d}
+#choices button{border:1px solid #d8e1e7;height:43px;border-radius:8px;color:var(--blue);background:#fafbfc;gap:8px;position:relative}
+#choices button:hover{background:#edf2f5;border-color:#8ebede}
+#choices button.active{background:#365775;color:white;border-color:#365775}
 
 
 
@@ -73,8 +73,8 @@ aside{display:flex;flex-direction:column;background:#fff;justify-content:center;
 aside{padding:14px 17px;gap:10px}
 #status{min-height:105px}
 #decision{display:flex;align-items:center;gap:7px;margin-top:8px}
-#decision button{font-size:12px;background:#2666a2;color:#fff;border-radius:10px;padding:9px 11px;flex-grow:1}
-#decision #stay{background:#e9f3fb;color:#205c97}
+#decision button{font-size:12px;background:#355a78;color:#fff;border-radius:10px;padding:9px 11px;flex-grow:1}
+#decision #stay{background:#eff3f6;color:#335674}
 #decision button:hover{filter:brightness(.93)}
 #notice{position:absolute;inset:auto 6% 9%;border-radius:12px;padding:9px 12px;background:#122c48de;backdrop-filter:blur(8px);border:1px solid #ffffff52;font-size:13px;line-height:1.36;text-align:left;max-width:340px;margin:auto}
 #notice strong{display:block;color:#a2dbff;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
@@ -87,18 +87,17 @@ aside{padding:14px 17px;gap:10px}
 
 .tools{position:absolute;z-index:5;right:calc(32% + 10px);top:10px;gap:5px}
 .tools button{width:32px;height:32px;background:rgba(255,255,255,.92);box-shadow:0 1px 4px #314d7210}
-.tools button[aria-pressed=true]{background:#dfedfb;border-color:#aecfe9}
+.tools button[aria-pressed=true]{background:#eaf0f5;border-color:#c2d3df}
 .tools svg{width:17px;height:17px}
 @media(max-width:875px){.tools{right:calc(var(--panel) + 8px);top:8px}}
 @media(max-width:559px){.tools{right:7px;top:7px;gap:3px}.tools button{width:28px;height:28px}.tools svg{width:15px;height:15px}}
-#listen{border:1px solid #d3e6f7;color:#245e96;background:#eef7ff;border-radius:18px;min-height:35px;gap:7px;padding:7px 13px;margin:7px 0 0;font-size:13px}
-#listen:hover{background:#deefff;border-color:#a7caea}
-#listen svg{height:16px;width:16px}
+#listen{border:1px solid #d1dce3;color:#305675;background:#f6f8fa;border-radius:8px;min-height:35px;gap:7px;padding:7px 13px;margin:7px 0 0;font-size:13px}
+#listen:hover{background:#ebf1f4;border-color:#a7caea}
+#listen svg{height:15px;width:15px}
 #listen .secs{font-variant-numeric:tabular-nums;font-size:12px}
 #listen .secs:empty{display:none}
 #status[data-mic] #listen{background:#fff}
 #status[data-mic=on] #listen{border-color:#aacbe8}
-#status[data-mic] #clap,#status:not([data-mic]) #listen svg{display:none}
 #inputWave{display:none;align-items:center;gap:2px;height:18px;width:26px}
 #inputWave i{width:2px;background:#1e75b5;border-radius:2px;height:14px;animation:listenWave .75s ease-in-out alternate infinite}
 #inputWave i:nth-child(2n){animation-delay:-.6s}
@@ -107,7 +106,7 @@ aside{padding:14px 17px;gap:10px}
 #status[data-mic=on] #phase svg{display:none}
 #status[data-mic=on] #inputWave{display:flex}
 @keyframes listenWave{0%{transform:scaleY(.24)}100%{transform:scaleY(1.1)}}
-#hello{z-index:4;background:white;color:#234566;font-weight:650;font-size:13px;line-height:1.4;border:1px solid #bfdaf1;border-radius:14px 14px 14px 4px;padding:5px 10px;box-shadow:0 3px 10px #112e4918;white-space:nowrap;animation:sayHi .25s ease-out;transform-origin:bottom left}
+#hello{z-index:4;background:white;color:#234566;font-weight:650;font-size:13px;line-height:1.4;border:1px solid #bfdaf1;border-radius:9px 9px 9px 3px;padding:5px 10px;box-shadow:0 3px 10px #112e4918;white-space:nowrap;animation:sayHi .25s ease-out;transform-origin:bottom left}
 @keyframes sayHi{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
 @media(max-width:559px){#listen{font-size:12px;padding:6px 10px;min-height:34px;margin-top:8px;gap:5px}#hello,#mini #hello{font-size:11px;padding:4px 7px}}
 @media(max-width:360px){#listen{font-size:11px;padding-inline:8px}}
@@ -129,27 +128,27 @@ aside{padding:14px 17px;gap:10px}
 </defs></svg>
 <main>
 <div id="world">
-<div class="tools"><button id="avatar" aria-pressed="true" title="Switch to the 3D character" aria-label="Switch to the 3D character"><span>3D</span></button>
+<div class="tools"><button id="avatar" aria-pressed="false" title="Switch to my selfie" aria-label="Switch to my selfie"><span>Me</span></button>
 <button id="mute" title="Mute sounds" aria-label="Mute sounds" aria-pressed="false"><svg><use href="#sound"/></svg></button>
 <button id="home" title="Reset view" aria-label="Reset view"><svg><use href="#reset"/></svg></button></div>
 <div id="big" class="view" tabindex="0" aria-label="Room. Drag to rotate, tap to walk, or use the arrow keys.">
 <div class="overlay" id="tip"><span><svg><use href="#spin"/></svg>Drag to rotate</span> · <span><svg><use href="#tap"/></svg>Tap the floor to walk</span></div>
-<div class="overlay" id="hello" hidden aria-hidden="true">Hi! 👋</div>
+<div class="overlay" id="hello" hidden aria-hidden="true">Hello</div>
 <div class="overlay" id="ripple" hidden><svg><use href="#wave"/></svg></div></div>
 <aside>
 <div class="row"><div class="eyetag"><svg><use href="#glasses"/></svg><span id="label">Smart glasses</span></div><button class="swap" title="Swap views" aria-label="Swap room and glasses views"><svg><use href="#flip"/></svg></button></div>
 <div id="mini" class="view" tabindex="0" aria-label="First-person view. Drag to look around.">
 <div id="camera" class="overlay"><b id="where">Bedroom</b><div id="notice" hidden></div><span id="bearing" hidden></span></div></div>
 <div id="controls"><div id="status"><div role="status" aria-atomic="true"><div id="phase"><svg><use href="#wave"/></svg><div id="inputWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>Ready</span></div>
-<p id="say">Select a sound to hear it in 3D.</p></div>
-<button type="button" id="listen" title="Use the microphone for up to 10 seconds. Audio stays on this device."><span id="clap" aria-hidden="true">👏</span><svg aria-hidden="true"><use href="#mic"/></svg><span id="micLabel">Clap to say hi</span><span class="secs" aria-hidden="true"></span></button>
+<p id="say">Choose a sound to hear it in 3D.</p></div>
+<button type="button" id="listen" title="Use the microphone for up to 10 seconds. Audio stays on this device."><svg aria-hidden="true"><use href="#mic"/></svg><span id="micLabel">Clap to say hi</span><span class="secs" aria-hidden="true"></span></button>
 <div id="decision" hidden><button id="visit">Go check</button><button id="stay">Stay here</button></div></div>
 <div id="choices">
 <button data-id="0"><svg><use href="#pot"/></svg>Kettle</button>
 <button data-id="1"><svg><use href="#bell"/></svg>Doorbell</button>
 <button data-id="2"><svg><use href="#kitty"/></svg>Meow</button>
 <button data-id="3"><svg><use href="#cloud"/></svg>Rain</button></div></div></aside>
-<div id="problem" hidden>This room needs WebGL. Open the downloaded HTML in a browser with hardware acceleration enabled.</div>
+<div id="problem" hidden>This demo needs WebGL. Try a browser with hardware acceleration enabled.</div>
 </div>
 </main>
 <script>if(self!==top)document.body.classList.add('emb')</script>
@@ -360,15 +359,15 @@ function panel(w,h,texture,x,y,z,g=scene,lit=false){let m=new (lit?T.MeshLambert
 const ao=tex(96,96,c=>{let g=c.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,'#3c203b');g.addColorStop(.6,'#3c203b6b');g.addColorStop(1,'#3c203b00');c.fillStyle=g;c.fillRect(0,0,96,96)});
 function shade(x,y,z,w,d,a=.25,g=scene){const o=panel(w,d,ao,x,y,z,g);o.rotation.x=-pi/2;Object.assign(o.material,{transparent:true,depthWrite:false,opacity:a});return o}
 let seed=811;function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
-const milk=0xfff8e8,cream=0xffeed0,oak=0xc6ab8c,wood=0xe6d2b6,edge=0x9c866f,night=0x36364b,sea=0x538dac,blue=0x345b8c,leaf=0x4b9968,lemon=0xffc234,red=0xe58675,pink=0xffabb4;
+const milk=0xfbf9f4,cream=0xf1ece3,oak=0xb39d85,wood=0xd8c8b5,edge=0x927e6c,night=0x36364b,sea=0x538dac,blue=0x345b8c,leaf=0x4b9968,lemon=0xdba758,red=0xe58675,pink=0xffabb4;
 const sun=add(new T.DirectionalLight(0xfff1db,1.85),4,8,4);
 sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-6,right:6,bottom:-6,top:6,near:.3,far:23});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00028;sun.shadow.normalBias=.014;
 scene.add(new T.HemisphereLight(0xfffaff,0xffe4dc,1.82));
 add(new T.DirectionalLight(0xd2ebff,.88),-3,4,-6);
 const details=group(),front=group(),right=group(),left=group(),back=group();
-box(10.93,.31,6.33,0xb79d84,-1.3,-.19,0,.09);
+box(10.93,.31,6.33,0xb49e88,-1.3,-.19,0,.09);
 box(10.89,.13,6.29,wood,-1.3,-.085,0,.04);
-const planks=[0xeddcc6,0xf3e6d1,0xf4e3cb,0xefddc6,0xf2e1cb];
+const planks=[0xe8e0d4,0xf2ebe1,0xeee6db,0xece2d5,0xf0e8dc];
 for(let j=0;j<15;j++){
  let x=-6.71;while(x<4.099){let w=min(x==-6.71?.68+rand()*2:1.9+rand()*1.6,4.11-x);
  box(w-.007,.06,.406,planks[Math.floor(rand()*5)],x+w/2,-.033,-2.87+.41*j,.008).castShadow=false;x+=w}
@@ -380,26 +379,26 @@ function wall(g,x,z,a,w,c){
  box(w,3.16,.18,c,0,1.55,-.10,.02,g);
  box(w,.16,.06,cream,0,.09,.02,.02,g)
 }
-wall(back,-1.3,-3,0,10.92,0xfff9ed);wall(left,-6.6,0,pi/2,6.1,0xe5eae9);
-wall(front,-1.3,3,pi,10.92,0xf8f4ed);wall(right,4,0,-pi/2,6.1,0xe7efee);
+wall(back,-1.3,-3,0,10.92,0xfbfaf7);wall(left,-6.6,0,pi/2,6.1,0xe8e9e6);
+wall(front,-1.3,3,pi,10.92,0xf8f4ed);wall(right,4,0,-pi/2,6.1,0xececea);
 const print=(type=0)=>tex(512,512,(c,w,h)=>{
- c.fillStyle=['#fff2ce','#ffe2ca','#ddf4ff'][type];c.fillRect(0,0,w,h);
+ c.fillStyle=['#f0ebe0','#f3ece0','#ddf4ff'][type];c.fillRect(0,0,w,h);
  function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,2*pi);c.fill()}
- if(type===1){c.translate(256,240);for(let j=0;j<8;j++){c.rotate(pi/4);dot(0,120,60,'#e3a59d')}dot(0,0,76,'#ffbf54');dot(-25,-6,8,'#492e45');dot(25,-6,8,'#492e45')}
- else{dot(350,158,78,type?'#ffcb69':'#e8b19b');for(let i=0;i<4;i++){c.fillStyle=['#cbd9c0','#79b5a7','#8aa6ac','#6e879d'][i];c.beginPath();c.moveTo(0,520);for(let j=0;j<=512;j++)c.lineTo(j,265+57*i+53*sin(j/105+i*2+type));c.lineTo(512,520);c.fill()}}
+ if(type===1){c.translate(256,240);for(let j=0;j<8;j++){c.rotate(pi/4);dot(0,120,60,'#c7ada3')}dot(0,0,76,'#d0aa71');dot(-25,-6,8,'#492e45');dot(25,-6,8,'#492e45')}
+ else{dot(350,158,78,type?'#ffcb69':'#e8b19b');for(let i=0;i<4;i++){c.fillStyle=['#cbd9c0','#9eb2a8','#8aa6ac','#6e879d'][i];c.beginPath();c.moveTo(0,520);for(let j=0;j<=512;j++)c.lineTo(j,265+57*i+53*sin(j/105+i*2+type));c.lineTo(512,520);c.fill()}}
 });
 function wallArt(x,y,w,h,g,type){box(w,h,.065,oak,x,y,.049,.017,g);box(w-.064,h-.064,.018,milk,x,y,.09,0,g);panel(w-.16,h-.16,print(type),x,y,.101,g)}
 wallArt(-4.04,2.08,1.11,1.19,back,0);wallArt(-2.86,2.09,.96,1.14,back,1);
 wallArt(-3.99,1.91,1.1,1.52,front,1);wallArt(3.46,1.96,1.64,1.56,front,0);
 wallArt(.7,1.91,1.25,1.47,right,2);
 const skyline=tex(1024,512,(c,w,h)=>{
- let gradient=c.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'#74c1fb');gradient.addColorStop(.7,'#fff5d6');c.fillStyle=gradient;c.fillRect(0,0,w,h);
+ let gradient=c.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'#abc6d5');gradient.addColorStop(.7,'#f7f5eb');c.fillStyle=gradient;c.fillRect(0,0,w,h);
  function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,2*pi);c.fill()}
  dot(702,146,61,'#fff4b3');
  for(let [x,y] of [[180,165],[343,90],[871,226]])for(let n=-2;n<=2;n++)dot(x+n*31,y,47-abs(n)*13,'#fffdf6');
- for(let i=0;i<2;i++){c.fillStyle=i?'#89bcc7':'#a5cfdb';c.beginPath();c.moveTo(0,512);for(let x=0;x<1025;x++)c.lineTo(x,326+i*52+48*sin(x/130+i)+16*sin(x/55+i*4));c.lineTo(1024,512);c.fill()}
+ for(let i=0;i<2;i++){c.fillStyle=i?'#97aeb2':'#b5c7c9';c.beginPath();c.moveTo(0,512);for(let x=0;x<1025;x++)c.lineTo(x,326+i*52+48*sin(x/130+i)+16*sin(x/55+i*4));c.lineTo(1024,512);c.fill()}
  for(let x=0;x<w;x+=56){let y=355+rand()*68;c.fillStyle=rand()<.4?'#ffe5c3':'#f8f1e5';c.fillRect(x,y,52,200);for(let a=0;a<3;a++)for(let j=0;j<7;j++){c.fillStyle='#92aec2';c.fillRect(x+6+15*a,y+11+22*j,9,13)}}
- for(let x=0;x<w;x+=42)dot(x,508-rand()*29,35,rand()<.5?'#78b985':'#afce84')
+ for(let x=0;x<w;x+=42)dot(x,508-rand()*29,35,rand()<.5?'#8aa38c':'#b5c1a0')
 });
 function windowFrame(x,y,w,h,g){
  const p=group(x,y,.07,g);
@@ -429,7 +428,7 @@ function mug(x,y,z,c,g=scene){cyl(.112,.091,.207,c,x,y+.106,z,g);cyl(.089,.089,.
 shade(-1.14,.007,-2.44,5.5,1.97,.39);
 box(3.16,.87,.89,0xa3b2ae,-.815,.45,-2.495,.05);
 for(let a=0;a<5;a++){let x=-2.065+.628*a;
- box(.594,.765,.06,0xd2ded3,x,.461,-2.031,.027);
+ box(.594,.765,.06,0xe2e1d9,x,.461,-2.031,.027);
  box(.28,.048,.056,0xba7a3c,x,.73,-1.984,.02)}
 box(3.3,.117,1.04,milk,-.818,.921,-2.46,.04);
 box(.94,.038,.77,night,-1.68,1,-2.37,.04);
@@ -453,10 +452,10 @@ plant(-3.27,0,2.39,1.4,scene,0xc3a48d);
 // Entrance
 const door=group(2.65,0,-2.945);
 box(1.53,2.76,.14,edge,0,1.37,0,.045,door);
-box(1.39,2.677,.12,0x97aeb8,0,1.333,.056,.027,door);
+box(1.39,2.677,.12,0xa0aaa9,0,1.333,.056,.027,door);
 for(let [y,h] of [[.59,.824],[1.815,1.28]]){
- box(1.102,h,.048,0x809ba5,0,y,.123,.028,door);
- box(1.023,h-.078,.041,0xb7cbd2,0,y,.152,.028,door)}
+ box(1.102,h,.048,0x899593,0,y,.123,.028,door);
+ box(1.023,h-.078,.041,0xc3cbc9,0,y,.152,.028,door)}
 ball(.083,.083,.063,lemon,-.538,1.082,.194,door);
 const chime=box(.21,.316,.11,milk,1.62,1.378,-2.931,.03);
 const dot=ball(.054,.054,.025,flat(0x425475),1.62,1.35,-2.868);
@@ -469,14 +468,14 @@ box(.027,.161,.02,night,.044,.054,.073,.01,clock).rotation.z=-.69;box(.03,.19,.0
 const sofa=group(3.27,0,.4);sofa.rotation.y=-pi/2;
 shade(0,.009,0,4.85,2.31,.39,sofa);
 for(let x of [-1.29,1.29])for(let z of [-.44,.44])cyl(.081,.065,.28,edge,x,.15,z,sofa);
-box(3.13,.39,1.2,0x84aba7,0,.373,0,.12,sofa);
-box(3.15,.93,.367,0x9bc6bc,0,.776,-.443,.161,sofa);
+box(3.13,.39,1.2,0x96a49f,0,.373,0,.12,sofa);
+box(3.15,.93,.367,0xaebdb7,0,.776,-.443,.161,sofa);
 for(let f of [-1,1]){
- box(.346,.691,1.29,0x9ac2b7,1.44*f,.607,0,.142,sofa);
- box(1.32,.222,.947,0xc0ded3,f*.651,.621,.168,.101,sofa);
- box(1.305,.602,.277,0xacd2c9,.642*f,.922,-.277,.131,sofa).rotation.x=-.14
+ box(.346,.691,1.29,0xadbab5,1.44*f,.607,0,.142,sofa);
+ box(1.32,.222,.947,0xd6dfda,f*.651,.621,.168,.101,sofa);
+ box(1.305,.602,.277,0xc4d0cb,.642*f,.922,-.277,.131,sofa).rotation.x=-.14
 }
-box(.576,.56,.272,0xe9d8b9,-.88,.98,.109,.126,sofa).rotation.set(-.25,0,.27);
+box(.576,.56,.272,0xe7dfce,-.88,.98,.109,.126,sofa).rotation.set(-.25,0,.27);
 box(.455,.48,.232,milk,-.46,.93,.12,.109,sofa).rotation.set(-.2,.2,-.24);
 // A small marmalade kitten with a waving ringed tail.
 const cat=group(2.989,.728,1.009);cat.rotation.y=-.22;cat.scale.setScalar(1.068);
@@ -601,11 +600,11 @@ const waveTex=tex(768,432,(c,w,h)=>{
 panel(1.262,.712,waveTex,0,1.504,-.155,desk);
 box(.823,.039,.268,milk,-.063,.984,.264,.018,desk);
 for(let i=0;i<11;i++)for(let j=0;j<4;j++)box(.063,.012,.05,i===10?red:0xc8d5df,i*.071-.421,1.009,.165+.064*j,.006,desk).castShadow=false;
-ball(.081,.048,.124,milk,.553,.98,.237,desk);mug(-.988,.929,.212,0xff825d,desk);
+ball(.081,.048,.124,milk,.553,.98,.237,desk);mug(-.988,.929,.212,0xc48570,desk);
 plant(1.125,.93,-.127,.947,desk);
 cyl(.171,.17,.036,sea,-1.158,.957,-.262,desk);
 tube([[-1.16,.98,-.26],[-1.22,1.407,-.32],[-1.15,1.756,-.22],[-.987,1.773,-.067]],.029,blue,desk);
-cyl(.09,.199,.227,0x5fabc1,-.964,1.692,.01,desk).rotation.x=-.49;
+cyl(.09,.199,.227,0x77959c,-.964,1.692,.01,desk).rotation.x=-.49;
 ball(.105,.104,.106,flat(0xfff3c4),-.963,1.611,.05,desk);
 
 // Additional contact shading and trim.
@@ -618,7 +617,7 @@ for(let j=0;j<3;j++)box(.241,.026,.017,cream,.828,1.379+.069*j,.002,.005,shelf);
 for(let i=0;i<2;i++){
  const side=i===0?-1:1;
  for(let j=0;j<3;j++){
-  const slat=box(.084,1.551,.093,[0xfff6da,0xffdbb8,0xffeed8][j],side*(1.495-.055*j),0,.147+j*.029,.034,pane);
+  const slat=box(.084,1.551,.093,[0xf7f4ed,0xe6dbc9,0xeeeae3][j],side*(1.495-.055*j),0,.147+j*.029,.034,pane);
   slat.rotation.z=-side*.033*j;
  }
 }
@@ -646,12 +645,12 @@ shade(0,.015,0,3.66,4.34,.33,bed);
 for(let x of [-.886,.886])for(let z of [-1.231,1.231])cyl(.081,.091,.31,oak,x,.166,z,bed);
 box(2.176,.217,3.069,wood,0,.281,0,.065,bed);
 box(2.189,1.227,.154,oak,0,.711,-1.436,.063,bed);
-box(2.11,.316,2.912,0xfff5e4,0,.51,0,.147,bed);
-box(1.389,.301,.769,0xf8ebdc,0,.798,-.94,.142,bed).rotation.x=.18;
+box(2.11,.316,2.912,0xfbf9f5,0,.51,0,.147,bed);
+box(1.389,.301,.769,0xf3f0e9,0,.798,-.94,.142,bed).rotation.x=.18;
 const duvet=group(0,0,0,bed);
-box(2.16,.373,1.854,0x9eb2cf,0,.704,.581,.163,duvet);
-box(2.186,.437,.635,0xd9e4f3,0,.76,-.304,.137,duvet);
-for(let z of [.122,1.191,1.286])box(2.04,.033,.049,0xc2d3eb,0,.887,z,.015,duvet);
+box(2.16,.373,1.854,0xa9b7c2,0,.704,.581,.163,duvet);
+box(2.186,.437,.635,0xe0e5e8,0,.76,-.304,.137,duvet);
+for(let z of [.122,1.191,1.286])box(2.04,.033,.049,0xcdd6db,0,.887,z,.015,duvet);
 for(let i=-2;i<=2;i++)for(let j=0;j<2;j++){
  let x=i*.385,z=.42+.45*j;
  for(let a=0;a<5;a++)ball(.039,.007,.039,milk,x+.055*cos(a*pi*.4),.894,z+.055*sin(a*pi*.4),duvet);
@@ -664,7 +663,7 @@ cyl(.129,.172,.048,oak,-3.442,.682,-2.42);
 cyl(.041,.041,.304,oak,-3.442,.836,-2.42);
 cyl(.166,.267,.351,0xf7ddaf,-3.442,1.089,-2.42);
 ball(.124,.115,.127,flat(0xfff2bf),-3.442,.934,-2.42);
-box(2.882,.019,.817,0xb5c7bc,-.883,.01,-1.426,.035);
+box(2.882,.019,.817,0xc5c8bd,-.883,.01,-1.426,.035);
 for(let i of [-1,1])for(let x of [1.285,1.35])box(.033,.006,.794,cream,-.883+i*x,.022,-1.426);
 box(1.977,.018,.931,0xd7c3ba,-5.065,.011,1.073,.075);
 for(let i=0;i<6;i++)box(.036,.006,.883,cream,-5.885+.329*i,.023,1.073);
@@ -678,7 +677,7 @@ box(.443,.058,.318,blue,-.151,.522,.01,.022,coffee).rotation.y=-.27;
 box(.364,.043,.29,milk,-.167,.57,.009,.019,coffee).rotation.y=-.18;
 mug(.241,.49,.026,red,coffee);
 shade(0,.042,0,1.879,1.33,.31,coffee);
-box(10.85,.07,6.3,flat(0xfff9ed),-1.3,3.213,0,0,privacy);
+box(10.85,.07,6.3,flat(0xfbfaf7),-1.3,3.213,0,0,privacy);
 
 // Rig. Local +Z points forward.
 const actor=group(.19,.04,.38),body=group(0,0,0,actor),head=group(0,1.525,0,body);
@@ -852,7 +851,7 @@ listen.onclick=async()=>{
   micPanel.dataset.mic='on';labelMic.textContent='Stop';listen.title='Stop microphone';
   status('Mic on','Listening for a clap…');
   micStart=performance.now();micRead=ctx.currentTime;calm=.012;micSeconds.textContent='· 10s';
-  micLimit=setTimeout(()=>{if(token===micToken)endClap('No clap heard. Try again!')},10000);
+  micLimit=setTimeout(()=>{if(token===micToken)endClap('No clap detected. Try again.')},10000);
   micPoll=setInterval(checkMic,30)
  }catch(e){
   if(token===micToken)endClap('Allow mic access or try a room sound.')
@@ -861,7 +860,7 @@ listen.onclick=async()=>{
 function checkMic(){
  if(!meter)return;
  const elapsed=performance.now()-micStart;
- if(elapsed>=10000){endClap('No clap heard. Try again!');return}
+ if(elapsed>=10000){endClap('No clap detected. Try again.');return}
  const secs='· '+Math.ceil(10-elapsed/1000)+'s';
  if(micSeconds.textContent!==secs)micSeconds.textContent=secs;
  // Read overlapping short blocks so a slow 3D frame can't easily hide a transient.
@@ -879,6 +878,12 @@ function checkMic(){
   calm=.96*calm+.04*rms
  }
 }
+window.addEventListener('demo-close',()=>{
+ inView=false;
+ stopMic();
+ if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});
+ renderer.dispose()
+},{once:true});
 window.addEventListener('pagehide',()=>{if(micOpen){stopMic();idle()}});
 // Glasses alerts are head-locked. Only household sounds move with the listener.
 function pingGlass(delay=0){
@@ -934,7 +939,7 @@ function batchStatic(group){
 }
 for(const g of [scene,desk,sofa,shelf,back,left,right,front,duvet,head,body])batchStatic(g);
 let yaw=.095,pitch=-.102,orbit=.435,elev=.572,swapped=false,orbTarget=.435,manual=false,reachAmount=0;
-let selfie=true,rest=1;
+let selfie=false,rest=1;
 const bedsideExit=V(-3.529,.01,-.66),pillow=V(-5.048,.015,-2.024);
 const notice=$('#notice'),decision=$('#decision'),where=$('#where');
 function place(){return rest>.15||pos.x< -2.67?'Bedroom':pos.z< -1&&pos.x<1.46?'Kitchen':pos.z< -1?'Entryway':'Living room'}
@@ -987,17 +992,17 @@ function paint(){
 
 const origin=bedsideExit,startYaw=.095,startPitch=-.102;
 const sounds=[
- {p:V(-1.68,1.384,-2.37),goal:V(-1.68,0,-1.514),name:'a whistle',walk:'The kettle is whistling. I’ll switch it off.',done:'The kettle is off. The whistling stopped.'},
- {p:V(2.63,1.32,-2.85),goal:V(2.41,0,-1.652),name:'a chime',walk:'That’s the doorbell. I’ll check the entrance.',done:'A delivery! There’s a parcel by the door.'},
- {p:V(2.98,1.495,1.012),goal:V(1.78,0,.987),name:'a meow',walk:'The cat is calling. I’ll go say hello.',done:'A little scratch behind the ears. Now I hear purring.'},
+ {p:V(-1.68,1.384,-2.37),goal:V(-1.68,0,-1.514),name:'a whistle',walk:'The kettle is whistling. I’ll switch it off.',done:'The kettle is off.'},
+ {p:V(2.63,1.32,-2.85),goal:V(2.41,0,-1.652),name:'a chime',walk:'That’s the doorbell. I’ll check the entrance.',done:'There’s a parcel by the door.'},
+ {p:V(2.98,1.495,1.012),goal:V(1.78,0,.987),name:'a meow',walk:'I’ll check on the cat.',done:'The cat is purring.'},
  {p:V(-.771,2.24,-2.74),name:'rain'}
 ];
 const pos=actor.position;pos.copy(pillow);
 const alerts=[
  ['Kitchen','The kettle is boiling.','Switch it off?'],
  ['Entryway','Someone rang the doorbell.','Check the front door?'],
- ['Living room','The cat is meowing.','Go say hello?'],
- ['Kitchen','Rain at the window.','Just rain. I can keep resting.']
+ ['Living room','The cat is meowing.','Check on the cat?'],
+ ['Kitchen','Rain at the window.','Rain detected at the window.']
 ];
 const blockers=[
  [-2.99,-2.35,-3,.201],[-2.99,-2.35,1.238,3],[-6.6,-3.733,-3,.584],[-4,-2.99,-3,-1.706],[-6.6,-3.688,1.67,3],[-3.8,-2.936,1.755,3],
@@ -1038,7 +1043,7 @@ function findRoute(goal){
 const choices=[...document.querySelectorAll('#choices button')],ripple=$('#ripple'),bearing=$('#bearing');
 let mode='idle',age=0,id=-1,time=0,step=0,path=[],baseYaw=yaw,goalYaw=yaw,goalPitch=pitch,move=0,anim=0,active=false;
 function status(a,b){$('#phase span').textContent=a;$('#say').textContent=b}
-function idle(){status('Ready',rest>.5?'Select a sound to hear it in 3D.':'Select another sound or tap the floor to move.')}
+function idle(){status('Ready',rest>.5?'Choose a sound to hear it in 3D.':'Select another sound or tap the floor to move.')}
 function setMode(m){mode=m;age=0;listen.hidden=m!=='idle';hello.hidden=m!=='wave'}
 function stopEffects(){
  decision.hidden=notice.hidden=true;
@@ -1057,7 +1062,7 @@ function cancel(){
 const hello=$('#hello');
 function wave(clap=false){
  cancel();goalYaw=orbit;goalPitch=.13;setMode('wave');
- status('Hello!',clap?'I heard your clap! 👋':'You got my attention! I’m Chaeyoung.')
+ status(clap?'Clap detected':'Hello',clap?'I heard your clap.':'I’m Chaeyoung.')
 }
 function angleTag(){
  const angle=wrap(facing(pos,sounds[id].p)-yaw),d=abs(angle)*180/pi;
@@ -1078,7 +1083,7 @@ function walk(goal,m){
 
 let destination=null,afterRise='turn',fromBed=true;
 function rise(next){afterRise=next;setMode('rise')}
-function go(p){cancel();destination=p;if(rest>0)rise('explore');else walk(p,'explore');status('Exploring','I’ll walk there. Try a sound from this spot.')}
+function go(p){cancel();destination=p;if(rest>0)rise('explore');else walk(p,'explore');status('Exploring','Moving to the selected spot.')}
 function returnHome(){cancel();if(rest>.96){pos.copy(pillow);rest=1;goalYaw=startYaw;goalPitch=startPitch;idle();return}if(rest>0){setMode('lie');return}walk(origin,'return');status('Going back','Returning to the starting point.')}
 function notifyGlasses(){
  const [loc,what,question]=alerts[id];
@@ -1142,7 +1147,7 @@ function update(dt){
  if(mode==='done'&&age>1.57){
   if(fromBed)returnHome();else{cancel();idle()}
  }
- if(mode==='rain'&&age>5.25){cancel();status('Listening','The rain has passed. What else can I hear?')}
+ if(mode==='rain'&&age>5.25){cancel();status('Listening','The rain has stopped.')}
  if(mode==='wave'&&age>2.4){cancel();goalPitch=startPitch;if(rest>.96)goalYaw=startYaw;idle()}
  const damp=(k)=>1-Math.exp(-dt*k);
  if(!manual&&!reduce){
