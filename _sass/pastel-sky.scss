@@ -262,6 +262,7 @@ body .publications ol.bibliography li .links a.btn:hover {
 @media screen and (min-width: 961px) {
   .wrapper { width: calc(100% - 64px); max-width: 1240px; }
   header, footer { width: 250px; }
+  header .image.avatar img { width: 152px; height: auto; }
   section { width: calc(100% - 310px); }
 }
 
