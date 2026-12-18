@@ -83,28 +83,41 @@ My research goal is to build <strong>embodied agents that understand and act on 
 I am always happy to connect with people working on related problems, so feel free to reach out by email!
 </p>
 
-<div id="at-home" style="max-width:740px;margin:0 auto 20px;">
-  <iframe title="Interactive spatial audio demo" allow="microphone 'self'" style="display:block;width:100%;height:clamp(382px,49vw,450px);border:0;border-radius:16px;" data-src="/assets/at-home.html?v=5"></iframe>
-  <noscript>The interactive demo needs JavaScript.</noscript>
+<div id="at-home" hidden>
+  <button type="button" id="demo-toggle" aria-expanded="false" aria-controls="demo-panel">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-10v12m4-8v4"/></svg>
+    <span>Try the demo</span>
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+  </button>
+  <div id="demo-panel" hidden></div>
 </div>
 <script>
 (function () {
-  var demo = document.querySelector('#at-home iframe');
-  function loadDemo() {
-    demo.src = demo.dataset.src;
-  }
-  function observeDemo() {
-    if (!('IntersectionObserver' in window)) { loadDemo(); return; }
-    var observer = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      observer.disconnect();
-      if ('requestIdleCallback' in window) window.requestIdleCallback(loadDemo, {timeout: 650});
-      else loadDemo();
-    }, {rootMargin: '140px 0px'});
-    observer.observe(demo);
-  }
-  if (document.readyState === 'complete') observeDemo();
-  else window.addEventListener('load', observeDemo, {once: true});
+  var container = document.getElementById('at-home');
+  var toggle = document.getElementById('demo-toggle');
+  var panel = document.getElementById('demo-panel');
+  var frame;
+  toggle.addEventListener('click', function () {
+    var opening = panel.hidden;
+    toggle.setAttribute('aria-expanded', String(opening));
+    toggle.querySelector('span').textContent = opening ? 'Close demo' : 'Try the demo';
+    if (opening) {
+      frame = document.createElement('iframe');
+      frame.title = 'Interactive spatial audio demo';
+      frame.allow = "microphone 'self'";
+      frame.src = '/assets/at-home.html?v=6';
+      panel.hidden = false;
+      panel.appendChild(frame);
+      var align = container.clientWidth < 560 ? 'start' : 'nearest';
+      container.scrollIntoView({block: align, behavior: 'instant'});
+    } else {
+      frame.contentWindow.dispatchEvent(new Event('demo-close'));
+      frame.remove();
+      frame = null;
+      panel.hidden = true;
+    }
+  });
+  container.hidden = false;
 })();
 </script>
 
