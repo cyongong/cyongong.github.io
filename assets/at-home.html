@@ -21,7 +21,7 @@ button:focus-visible,.view:focus-visible{outline:3px solid #508bc9;outline-offse
 svg{height:19px;width:19px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .tools button,.swap{border-radius:50%;height:36px;width:36px;color:var(--blue);border:1px solid var(--line)}
 .tools button:hover,.swap:hover,.tools [aria-pressed=true]{background:var(--soft)}
-#world{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 31%;background:linear-gradient(157deg,#f4faff,#deedfa 85%);isolation:isolate}
+#world{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 31%;background:#fff;isolation:isolate}
 canvas{display:block;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .view{position:relative;touch-action:none;cursor:grab;user-select:none;outline-offset:-3px}
 .view:active{cursor:grabbing}
@@ -91,6 +91,26 @@ aside{padding:14px 17px;gap:10px}
 .tools svg{width:17px;height:17px}
 @media(max-width:875px){.tools{right:calc(35% + 8px);top:8px}}
 @media(max-width:699px){.tools{right:7px;top:7px;gap:3px}.tools button{width:28px;height:28px}.tools svg{width:15px;height:15px}}
+#listen{border:1px solid #d3e6f7;color:#245e96;background:#eef7ff;border-radius:18px;min-height:35px;gap:7px;padding:7px 13px;margin:10px 0 0;font-size:13px}
+#listen:hover{background:#deefff;border-color:#a7caea}
+#listen svg{height:16px;width:16px}
+#listen .secs{font-variant-numeric:tabular-nums;font-size:12px}
+#listen .secs:empty{display:none}
+#status[data-mic] #listen{background:#fff}
+#status[data-mic=on] #listen{border-color:#aacbe8}
+#status[data-mic] #clap,#status:not([data-mic]) #listen svg{display:none}
+#inputWave{display:none;align-items:center;gap:2px;height:18px;width:26px}
+#inputWave i{width:2px;background:#1e75b5;border-radius:2px;height:14px;animation:listenWave .75s ease-in-out alternate infinite}
+#inputWave i:nth-child(2n){animation-delay:-.6s}
+#inputWave i:nth-child(3n){animation-delay:-.3s}
+#inputWave i:first-child,#inputWave i:last-child{height:8px}
+#status[data-mic=on] #phase svg{display:none}
+#status[data-mic=on] #inputWave{display:flex}
+@keyframes listenWave{0%{transform:scaleY(.24)}100%{transform:scaleY(1.1)}}
+#hello{z-index:4;background:white;color:#234566;font-weight:650;font-size:13px;line-height:1.4;border:1px solid #bfdaf1;border-radius:14px 14px 14px 4px;padding:5px 10px;box-shadow:0 3px 10px #112e4918;white-space:nowrap;animation:sayHi .25s ease-out;transform-origin:bottom left}
+@keyframes sayHi{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@media(max-width:699px){#listen{font-size:12px;padding:6px 10px;min-height:34px;margin-top:8px;gap:5px}#hello,#mini #hello{font-size:11px;padding:4px 7px}}
+@media(max-width:360px){#listen{font-size:11px;padding-inline:8px}}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4"/></symbol>
@@ -110,18 +130,20 @@ aside{padding:14px 17px;gap:10px}
 <main>
 <div id="world">
 <div class="tools"><button id="avatar" aria-pressed="true" title="Switch to the 3D character" aria-label="Switch to the 3D character"><span>3D</span></button>
-<button id="listen" aria-pressed="false" title="Enable the microphone and clap to get my attention" aria-label="Listen for a clap"><svg><use href="#mic"/></svg></button>
 <button id="mute" title="Mute sounds" aria-label="Mute sounds" aria-pressed="false"><svg><use href="#sound"/></svg></button>
 <button id="home" title="Reset view" aria-label="Reset view"><svg><use href="#reset"/></svg></button></div>
 <div id="big" class="view" tabindex="0" aria-label="Room. Drag to rotate, tap to walk, or use the arrow keys.">
 <div class="overlay" id="tip"><span><svg><use href="#spin"/></svg>Drag to rotate</span> · <span><svg><use href="#tap"/></svg>Tap the floor to walk</span></div>
+<div class="overlay" id="hello" hidden aria-hidden="true">Hi! 👋</div>
 <div class="overlay" id="ripple" hidden><svg><use href="#wave"/></svg></div></div>
 <aside>
 <div class="row"><div class="eyetag"><svg><use href="#glasses"/></svg><span id="label">Smart glasses</span></div><button class="swap" title="Swap views" aria-label="Swap room and glasses views"><svg><use href="#flip"/></svg></button></div>
 <div id="mini" class="view" tabindex="0" aria-label="First-person view. Drag to look around.">
 <div id="camera" class="overlay"><b id="where">Bedroom</b><div id="notice" hidden></div><span id="bearing" hidden></span></div></div>
-<div id="controls"><div id="status" role="status"><div id="phase"><svg><use href="#wave"/></svg><span>Listening</span></div>
-<p id="say">Select a sound to hear it in 3D.</p><div id="decision" hidden><button id="visit">Go check</button><button id="stay">Stay here</button></div></div>
+<div id="controls"><div id="status"><div role="status" aria-atomic="true"><div id="phase"><svg><use href="#wave"/></svg><div id="inputWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>Ready</span></div>
+<p id="say">Select a sound to hear it in 3D.</p></div>
+<button type="button" id="listen" title="Use the microphone for up to 10 seconds. Audio stays on this device."><span id="clap" aria-hidden="true">👏</span><svg aria-hidden="true"><use href="#mic"/></svg><span id="micLabel">Clap to say hi</span><span class="secs" aria-hidden="true"></span></button>
+<div id="decision" hidden><button id="visit">Go check</button><button id="stay">Stay here</button></div></div>
 <div id="choices">
 <button data-id="0"><svg><use href="#pot"/></svg>Kettle</button>
 <button data-id="1"><svg><use href="#bell"/></svg>Doorbell</button>
@@ -734,7 +756,7 @@ mesh(new T.ShapeGeometry(shape),flat(0xffffff),0,.019,0,direction).rotation.x=-p
 const fan=mesh(new T.RingGeometry(.37,1.23,32,1,-pi*.68,pi*.36),new T.MeshBasicMaterial({color:0x4faaff,transparent:true,depthWrite:false,opacity:.31,side:T.DoubleSide}),0,0,0,direction);fan.rotation.x=-pi/2;
 
 // Spatial sound is rendered relative to the wearer, even if the overview is rotated.
-let ctx,bus,sourceBus,spatial,muted=false,stream,meter,buf,calm=.015,lastClap=0,micToken=0;
+let ctx,bus,sourceBus,spatial,muted=false,stream,meter,buf,calm=.015,micToken=0;
 function audio(){
  if(!ctx){
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
@@ -798,34 +820,66 @@ $('#mute').onclick=()=>{
  $('#mute use').setAttribute('href',muted?'#silent':'#sound');
  $('#mute').setAttribute('aria-pressed',String(muted));$('#mute').title=muted?'Enable sounds':'Mute sounds';$('#mute').setAttribute('aria-label',$('#mute').title)
 };
+// A single, opt-in listening window. No microphone audio is played or stored.
+const listen=$('#listen'),labelMic=$('#micLabel'),micSeconds=$('#listen .secs'),micPanel=$('#status');
+const hintMic=listen.title;
+let micOpen=false,micInput,micLimit,micPoll,micStart=0,micRead=0;
 function stopMic(){
- micToken++;stream?.getTracks().forEach(t=>t.stop());stream=meter=null;
- $('#listen').setAttribute('aria-pressed','false');$('#listen').title='Enable the microphone and clap to get my attention';$('#listen').setAttribute('aria-label','Listen for a clap')
+ ++micToken;micOpen=false;
+ clearTimeout(micLimit);clearInterval(micPoll);
+ stream?.getTracks().forEach(t=>t.stop());micInput?.disconnect();meter?.disconnect();
+ stream=micInput=meter=buf=null;
+ delete micPanel.dataset.mic;
+ labelMic.textContent='Clap to say hi';micSeconds.textContent='';listen.title=hintMic
 }
-$('#listen').onclick=async()=>{
- if(stream||$('#listen').getAttribute('aria-pressed')==='true'){stopMic();if(mode==='idle')status('Listening','Microphone off. Play a sound to try the room.');return}
- cancel();const token=++micToken;
+function endClap(message){
+ stopMic();status('Mic off',message)
+}
+listen.onclick=async()=>{
+ if(micOpen){stopMic();idle();return}
+ cancel();
+ const token=++micToken;
+ micOpen=true;micPanel.dataset.mic='pending';
+ labelMic.textContent='Cancel';listen.title='Cancel microphone request';
+ status('Microphone','Allow mic access to try a clap.');
  try{
   if(!navigator.mediaDevices?.getUserMedia||!audio())throw Error('no audio input');
-  status('Microphone','Allow microphone access to try a clap. Audio stays on this device.');
-  $('#listen').setAttribute('aria-pressed','true');
   const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,autoGainControl:false,noiseSuppression:false}});
   if(token!==micToken){s.getTracks().forEach(t=>t.stop());return}
-  stream=s;meter=ctx.createAnalyser();meter.fftSize=2048;buf=new Float32Array(meter.fftSize);
-  ctx.createMediaStreamSource(s).connect(meter);lastClap=performance.now()+700;calm=.02;
-  $('#listen').title='Stop listening for claps';$('#listen').setAttribute('aria-label','Stop microphone');
-  if(mode==='idle')status('Mic on','Clap once to get my attention. Tap the mic again to stop listening.')
- }catch(e){if(token===micToken){stopMic();status('Mic unavailable','You can still try all four room sounds without a microphone.')}}
+  stream=s;meter=ctx.createAnalyser();meter.fftSize=32768;buf=new Float32Array(meter.fftSize);
+  micInput=ctx.createMediaStreamSource(s);micInput.connect(meter);
+  s.getAudioTracks()[0].onended=()=>{if(token===micToken)endClap('Microphone disconnected.')};
+  micPanel.dataset.mic='on';labelMic.textContent='Stop';listen.title='Stop microphone';
+  status('Mic on','Listening for a clap…');
+  micStart=performance.now();micRead=ctx.currentTime;calm=.012;micSeconds.textContent='· 10s';
+  micLimit=setTimeout(()=>{if(token===micToken)endClap('No clap heard. Try again!')},10000);
+  micPoll=setInterval(checkMic,30)
+ }catch(e){
+  if(token===micToken)endClap('Allow mic access or try a room sound.')
+ }
 };
-function checkMic(now){
- if(!meter||mode!=='idle'||now<lastClap)return;
- meter.getFloatTimeDomainData(buf);let peak=0,energy=0;
- for(let j=0;j<buf.length;j++){peak=max(peak,abs(buf[j]));energy+=buf[j]*buf[j]}
- let rms=Math.sqrt(energy/buf.length);
- if(peak>max(.11,calm*7)&&rms>calm*1.75&&peak>rms*2.1){wave();lastClap=now+2500}
- calm=.926*calm+.074*rms
+function checkMic(){
+ if(!meter)return;
+ const elapsed=performance.now()-micStart;
+ if(elapsed>=10000){endClap('No clap heard. Try again!');return}
+ const secs='· '+Math.ceil(10-elapsed/1000)+'s';
+ if(micSeconds.textContent!==secs)micSeconds.textContent=secs;
+ // Read overlapping short blocks so a slow 3D frame can't easily hide a transient.
+ const now=ctx.currentTime,block=1024;
+ if(elapsed<150){micRead=now;return}
+ const count=min(buf.length,Math.ceil((now-micRead)*ctx.sampleRate)+block);
+ if(count<block*2)return;
+ micRead=now;
+ meter.getFloatTimeDomainData(buf);
+ for(let i=buf.length-count;i+block<=buf.length;i+=block>>1){
+  let peak=0,energy=0;
+  for(let j=i;j<i+block;j++){peak=max(peak,abs(buf[j]));energy+=buf[j]*buf[j]}
+  const rms=Math.sqrt(energy/block);
+  if(peak>max(.095,calm*7)&&rms>calm*1.75&&peak>rms*2.2){wave(true);return}
+  calm=.96*calm+.04*rms
+ }
 }
-window.addEventListener('pagehide',stopMic);
+window.addEventListener('pagehide',()=>{if(micOpen){stopMic();idle()}});
 // Glasses alerts are head-locked. Only household sounds move with the listener.
 function pingGlass(delay=0){
  if(!ctx||!bus)return;
@@ -913,7 +967,7 @@ function paint(){
  orb.position.set(18*sin(orbit)*cos(elev),18*sin(elev),18*cos(orbit)*cos(elev)).add(center);
  orb.lookAt(center);Object.assign(orb,{top:height/2,bottom:-height/2,left:-height*aspect/2,right:height*aspect/2});orb.updateProjectionMatrix();
  back.visible=cos(orbit)>.05;left.visible=sin(orbit)>.05;front.visible=cos(orbit)<-.05;right.visible=sin(orbit)<-.05;
- if(swapped){renderer.setClearColor(0xe5f2fc,1);renderer.clear()}
+ if(swapped){renderer.setClearColor(0xffffff,1);renderer.clear()}
  privacy.visible=false;cutaway.visible=true;
  portrait.visible=selfie;body.visible=!selfie;direction.visible=selfie;contact.visible=rest<.18;
  pin.quaternion.copy(orb.quaternion);
@@ -984,8 +1038,8 @@ function findRoute(goal){
 const choices=[...document.querySelectorAll('#choices button')],ripple=$('#ripple'),bearing=$('#bearing');
 let mode='idle',age=0,id=-1,time=0,step=0,path=[],baseYaw=yaw,goalYaw=yaw,goalPitch=pitch,move=0,anim=0,active=false;
 function status(a,b){$('#phase span').textContent=a;$('#say').textContent=b}
-function idle(){status(stream?'Mic on':'Listening',stream?'Clap once to get my attention. Tap the mic again to stop listening.':rest>.5?'Select a sound to hear it in 3D.':'Select another sound or tap the floor to move.')}
-function setMode(m){mode=m;age=0}
+function idle(){status('Ready',rest>.5?'Select a sound to hear it in 3D.':'Select another sound or tap the floor to move.')}
+function setMode(m){mode=m;age=0;listen.hidden=m!=='idle';hello.hidden=m!=='wave'}
 function stopEffects(){
  decision.hidden=notice.hidden=true;
  active=false;ripple.hidden=bearing.hidden=true;dot.material.color.setHex(0x425475);flame.material.color.setHex(0x9c9cb0);
@@ -993,13 +1047,18 @@ function stopEffects(){
  heart.visible=false;silence()
 }
 function cancel(){
+ if(micOpen)stopMic();
  if(rest>0&&rest<1){
   rest=rest>.5?1:0;pos.copy(rest?pillow:origin)
  }
  stopEffects();parcel.visible=false;pointer.visible=false;path=[];id=-1;setMode('idle');goalYaw=yaw;goalPitch=pitch;
  choices.forEach(b=>b.classList.remove('active'))
 }
-function wave(){cancel();goalYaw=orbit;goalPitch=.13;setMode('wave');status('Hello!','You got my attention! I’m Chaeyoung.')}
+const hello=$('#hello');
+function wave(clap=false){
+ cancel();goalYaw=orbit;goalPitch=.13;setMode('wave');
+ status('Hello!',clap?'I heard your clap! 👋':'You got my attention! I’m Chaeyoung.')
+}
 function angleTag(){
  const angle=wrap(facing(pos,sounds[id].p)-yaw),d=abs(angle)*180/pi;
  return d<31?'ahead':d>151?'behind me':(d>105?'behind me on the ':'to my ')+(angle>0?'left':'right')
@@ -1084,7 +1143,7 @@ function update(dt){
   if(fromBed)returnHome();else{cancel();idle()}
  }
  if(mode==='rain'&&age>5.25){cancel();status('Listening','The rain has passed. What else can I hear?')}
- if(mode==='wave'&&age>2.4){cancel();goalPitch=startPitch;if(rest>.96)goalYaw=startYaw;status('Listening','Play a room sound or tap the floor to move.')}
+ if(mode==='wave'&&age>2.4){cancel();goalPitch=startPitch;if(rest>.96)goalYaw=startYaw;idle()}
  const damp=(k)=>1-Math.exp(-dt*k);
  if(!manual&&!reduce){
   orbTarget=mode==='seek'||mode==='turn'||mode==='greet'||mode==='act'||mode==='done'?[.63,.275,.266][id]:.435;
@@ -1125,6 +1184,7 @@ function update(dt){
   body.position.z=rest*1.452-.32*sit;body.position.y+=rest*.567+.318*sin(rest*pi)+.17*sit;
  }else body.position.z=0;
  head.rotation.x=-pitch*.72+.922*rest;
+ if(!reduce&&mode==='wave')head.rotation.x+=.19*sin(age*6)*sin(pi*age/2.4);
  head.rotation.z=reduce?0:(mode==='hear'?.13*sin(age*4.2):.022*sin(time*1.6));
  const swing=sin(step)*move;
  for(let i=0;i<2;i++){
@@ -1159,6 +1219,12 @@ function update(dt){
  updateEar()
 }
 function markers(){
+ if(mode==='wave'){
+  const p=(selfie?portrait:head).getWorldPosition(V()).project(orb), view=overview();
+  const w=view.clientWidth,h=view.clientHeight;
+  hello.style.left=clamp((p.x+1)*w/2+w*.045,5,w-hello.offsetWidth-5)+'px';
+  hello.style.top=clamp((1-p.y)*h/2-w*.054-hello.offsetHeight,5,h-hello.offsetHeight-5)+'px'
+ }
  if(!active)return;
  let p=sounds[id].p.clone(),view=overview();p.y+=id===3?.17:(id===2?.963:.534);p.project(orb);
  ripple.hidden=abs(p.x)>.95||abs(p.y)>.95;
@@ -1170,14 +1236,14 @@ function markers(){
 }
 function switchViews(){
  const label=$('#label'),tip=$('#tip');
- overview().append(ripple);glasses().append($('#camera'));label.textContent=swapped?'Room view':'Smart glasses';
+ overview().append(ripple,hello);glasses().append($('#camera'));label.textContent=swapped?'Room view':'Smart glasses';
  tip.classList.toggle('pov',swapped);tip.firstElementChild.lastChild.textContent=swapped?'Drag to look':'Drag to rotate';
  overview().setAttribute('aria-label','Room. Drag to rotate, tap the floor to walk.');
  glasses().setAttribute('aria-label','First person. Drag to look, tap the floor to walk.')
 }
 $('.swap').onclick=()=>{swapped=!swapped;switchViews()};
 $('#home').onclick=()=>{
- cancel();stopMic();orbTarget=orbit=.435;manual=false;elev=.572;swapped=false;switchViews();rest=1;pos.copy(pillow);
+ cancel();orbTarget=orbit=.435;manual=false;elev=.572;swapped=false;switchViews();rest=1;pos.copy(pillow);
  baseYaw=goalYaw=yaw=startYaw;pitch=goalPitch=startPitch;move=0;idle()
 };
 const ray=new T.Raycaster(),ground=new T.Plane(V(0,1,0),0);
@@ -1231,13 +1297,12 @@ for(const el of [big,mini]){
 let last=0,inView=true,lastPaint=0,busyUntil=0;
 const wake=()=>busyUntil=performance.now()+1250;
 for(let evt of ['pointermove','pointerdown','click','keydown','resize'])addEventListener(evt,wake,{passive:true});
-new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(!inView)last=0}).observe(world);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(stream&&mode==='idle')status('Listening','Microphone off. Play a sound to try the room.');stopMic();silence();last=0}});
+new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(!inView){last=0;if(micOpen){stopMic();idle()}}}).observe(world);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(micOpen){stopMic();idle()}silence();last=0}});
 function frame(now){
  requestAnimationFrame(frame);if(!inView||document.hidden)return;
  let delta=last?(now-last)/1000:.016;
  if(delta<1/60-.001)return;
- checkMic(now);
  last=now;
  for(let remain=min(delta,.26);remain>.0001;remain-=.025)update(min(remain,.025));
  const busy=mode!=='idle'||now<busyUntil||abs(wrap(goalYaw-baseYaw))>.003||abs(goalPitch-pitch)>.003;
