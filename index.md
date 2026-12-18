@@ -75,6 +75,14 @@ I am Chaeyoung Jung, a second-year Ph.D. student at KAIST advised by Professor
 
 ## Research Direction
 
+<p style="font-size: 16px;">
+My research goal is to build <strong>embodied agents that understand and act on the world through sound</strong>. A camera sees only what is in front of it, while sound arrives from everywhere, so hearing is often what tells an agent that something needs its attention. I view this as two linked problems: <strong>perceiving audio faithfully</strong>, and <strong>deciding what to do about it</strong>. My work addresses both sides, making Omni-LLMs truly use what they hear in real time, and connecting that perception to timely action.
+</p>
+
+<p style="font-size: 16px;">
+I am always happy to connect with people working on related problems, so feel free to reach out by email!
+</p>
+
 <div id="at-home" style="margin: 0 0 20px;">
   <iframe title="Interactive spatial audio demo" allow="microphone 'self'" style="display:block;width:100%;height:clamp(410px,49vw,496px);border:0;border-radius:16px;" data-src="/assets/at-home.html?v=2"></iframe>
   <noscript>The interactive demo needs JavaScript.</noscript>
@@ -99,14 +107,6 @@ I am Chaeyoung Jung, a second-year Ph.D. student at KAIST advised by Professor
   else window.addEventListener('load', observeDemo, {once: true});
 })();
 </script>
-
-<p style="font-size: 16px;">
-My research goal is to build <strong>embodied agents that understand and act on the world through sound</strong>. A camera sees only what is in front of it, while sound arrives from everywhere, so hearing is often what tells an agent that something needs its attention. I view this as two linked problems: <strong>perceiving audio faithfully</strong>, and <strong>deciding what to do about it</strong>. My work addresses both sides, making Omni-LLMs truly use what they hear in real time, and connecting that perception to timely action.
-</p>
-
-<p style="font-size: 16px;">
-I am always happy to connect with people working on related problems, so feel free to reach out by email!
-</p>
 
 ## Work Experience
 - Research Intern at **Meta Reality Labs**, Menlo Park, CA (2026.06 - 2026.11)
