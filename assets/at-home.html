@@ -626,13 +626,14 @@ box(2.176,.217,3.069,wood,0,.281,0,.065,bed);
 box(2.189,1.227,.154,oak,0,.711,-1.436,.063,bed);
 box(2.11,.316,2.912,0xfff5e4,0,.51,0,.147,bed);
 box(1.389,.301,.769,0xf8ebdc,0,.798,-.94,.142,bed).rotation.x=.18;
-box(2.16,.373,1.854,0x9eb2cf,0,.704,.581,.163,bed);
-box(2.186,.417,.406,0xd9e4f3,0,.743,-.169,.137,bed);
-for(let z of [.122,1.191,1.286])box(2.04,.033,.049,0xc2d3eb,0,.887,z,.015,bed);
+const duvet=group(0,0,0,bed);
+box(2.16,.373,1.854,0x9eb2cf,0,.704,.581,.163,duvet);
+box(2.186,.437,.635,0xd9e4f3,0,.76,-.304,.137,duvet);
+for(let z of [.122,1.191,1.286])box(2.04,.033,.049,0xc2d3eb,0,.887,z,.015,duvet);
 for(let i=-2;i<=2;i++)for(let j=0;j<2;j++){
  let x=i*.385,z=.42+.45*j;
- for(let a=0;a<5;a++)ball(.039,.007,.039,milk,x+.055*cos(a*pi*.4),.894,z+.055*sin(a*pi*.4),bed);
- ball(.035,.01,.035,lemon,x,.898,z,bed)
+ for(let a=0;a<5;a++)ball(.039,.007,.039,milk,x+.055*cos(a*pi*.4),.894,z+.055*sin(a*pi*.4),duvet);
+ ball(.035,.01,.035,lemon,x,.898,z,duvet)
 }
 box(.735,.623,.73,wood,-3.442,.333,-2.422,.056);
 box(.659,.341,.043,cream,-3.442,.424,-2.042,.028);
@@ -877,7 +878,7 @@ function batchStatic(group){
   let obj=mesh(merged,new T.MeshLambertMaterial({vertexColors:true}),0,0,0,group);obj.castShadow=cast
  }
 }
-for(const g of [scene,desk,sofa,shelf,back,left,right,front,head,body])batchStatic(g);
+for(const g of [scene,desk,sofa,shelf,back,left,right,front,duvet,head,body])batchStatic(g);
 let yaw=.095,pitch=-.102,orbit=.435,elev=.572,swapped=false,orbTarget=.435,manual=false,reachAmount=0;
 let selfie=true,rest=1;
 const bedsideExit=V(-3.529,.01,-.66),pillow=V(-5.048,.015,-2.024);
@@ -1106,19 +1107,29 @@ function update(dt){
  step+=dt*walkSpeed*7.35;
  if(Math.floor(step/pi)!==lastStep)footfall();
  pos.y=.042-.031*clamp((hypot(pos.x-.516,pos.z)-1.82)*9,0,1);if(where.textContent!==place())where.textContent=place();
- actor.rotation.y=baseYaw;
+ // Keep the torso aligned with the mattress while the glasses look around.
+ const tucked=T.MathUtils.smoothstep(rest,.62,1);
+ const onBed=T.MathUtils.smoothstep(rest,.26,.78);
+ actor.rotation.y=baseYaw+wrap(-baseYaw)*onBed;
+ // Fold the covers toward the foot of the bed before sitting up.
+ const fold=T.MathUtils.smoothstep(1-rest,0,.14)*T.MathUtils.smoothstep(rest,.23,.55);
+ duvet.scale.z=1-.62*fold;
+ duvet.position.z=1.508*(1-duvet.scale.z);
+ const sit=T.MathUtils.smoothstep(1-rest,.08,.26)*T.MathUtils.smoothstep(rest,.28,.59);
  body.position.y=(reduce?0:.009*sin(time*2.69)+move*.041*abs(sin(step)))-.042*reach;
- head.rotation.y=clamp(wrap(yaw-baseYaw),-.72,.72);
- body.rotation.x=-1.25*rest;
+ head.rotation.y=clamp(wrap(yaw-actor.rotation.y),-.72,.72);
+ // Recline under the duvet and support the head on the pillow.
+ body.rotation.x=-1.25*rest-.29*tucked;
+ head.position.set(0,1.525-.134*tucked,.572*tucked);
  if(rest>0){
-  body.position.z=rest*1.452;body.position.y+=rest*.567+.318*sin(rest*pi);
+  body.position.z=rest*1.452-.32*sit;body.position.y+=rest*.567+.318*sin(rest*pi)+.17*sit;
  }else body.position.z=0;
  head.rotation.x=-pitch*.72+.922*rest;
  head.rotation.z=reduce?0:(mode==='hear'?.13*sin(age*4.2):.022*sin(time*1.6));
  const swing=sin(step)*move;
  for(let i=0;i<2;i++){
   const f=i?1:-1;
-  legs[i].rotation.x=.535*swing*f;
+  legs[i].rotation.x=.535*swing*f-.52*sit;
   arms[i].rotation.x=-.455*swing*f-.064;
   arms[i].rotation.z=f*.091;
   if(i===0){
