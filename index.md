@@ -83,8 +83,8 @@ My research goal is to build <strong>embodied agents that understand and act on 
 I am always happy to connect with people working on related problems, so feel free to reach out by email!
 </p>
 
-<div id="at-home" style="margin: 0 0 20px;">
-  <iframe title="Interactive spatial audio demo" allow="microphone 'self'" style="display:block;width:100%;height:clamp(410px,49vw,496px);border:0;border-radius:16px;" data-src="/assets/at-home.html?v=4"></iframe>
+<div id="at-home" style="max-width:740px;margin:0 auto 20px;">
+  <iframe title="Interactive spatial audio demo" allow="microphone 'self'" style="display:block;width:100%;height:clamp(382px,49vw,450px);border:0;border-radius:16px;" data-src="/assets/at-home.html?v=5"></iframe>
   <noscript>The interactive demo needs JavaScript.</noscript>
 </div>
 <script>
