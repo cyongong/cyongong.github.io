@@ -84,7 +84,7 @@ I am always happy to connect with people working on related problems, so feel fr
 </p>
 
 <div id="at-home" style="margin: 0 0 20px;">
-  <iframe title="Interactive spatial audio demo" allow="microphone 'self'" style="display:block;width:100%;height:clamp(410px,49vw,496px);border:0;border-radius:16px;" data-src="/assets/at-home.html?v=3"></iframe>
+  <iframe title="Interactive spatial audio demo" allow="microphone 'self'" style="display:block;width:100%;height:clamp(410px,49vw,496px);border:0;border-radius:16px;" data-src="/assets/at-home.html?v=4"></iframe>
   <noscript>The interactive demo needs JavaScript.</noscript>
 </div>
 <script>
